@@ -46,6 +46,61 @@
     z-index: 9999;
   }
 
+  /* ── Login screen ── */
+  #login-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .login-box {
+    background: var(--bg2);
+    border: 1px solid var(--border-bright);
+    padding: 2.5rem 3rem;
+    text-align: center;
+    max-width: 380px;
+    width: 90%;
+  }
+
+  .login-box .logo { font-size: 10px; letter-spacing: 0.18em; color: var(--text-muted); margin-bottom: 1rem; }
+  .login-box h2 { font-size: 20px; color: var(--blue-bright); margin-bottom: 0.25rem; letter-spacing: 0.05em; }
+  .login-box h2 span { color: var(--cyan); }
+  .login-box p { font-size: 11px; color: var(--text-dim); margin-bottom: 2rem; letter-spacing: 0.05em; }
+
+  .btn-google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    background: none;
+    border: 1px solid var(--blue);
+    color: var(--blue);
+    font-family: var(--font);
+    font-size: 12px;
+    padding: 0.75rem 1.25rem;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: background 0.15s, color 0.15s;
+    margin-bottom: 0.75rem;
+  }
+  .btn-google:hover { background: var(--blue); color: var(--bg); }
+
+  .login-error {
+    font-size: 11px;
+    color: var(--red);
+    margin-top: 0.75rem;
+    min-height: 1.2em;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── App chrome ── */
+  #app-screen { display: none; }
+
   header {
     border-bottom: 1px solid var(--border-bright);
     padding: 1.5rem 2rem 1rem;
@@ -60,74 +115,61 @@
     gap: 0.5rem;
   }
 
-  .logo { font-size: 11px; color: var(--text-dim); letter-spacing: 0.08em; }
-
+  .logo-sm { font-size: 11px; color: var(--text-dim); letter-spacing: 0.08em; }
   h1 { font-size: 22px; font-weight: 700; color: var(--blue-bright); letter-spacing: 0.05em; margin: 0.25rem 0 0.1rem; }
   h1 span { color: var(--cyan); }
-
   .subtitle { font-size: 11px; color: var(--text-dim); letter-spacing: 0.1em; }
 
-  .clock { text-align: right; font-size: 11px; color: var(--text-dim); }
-  .clock #live-time { display: block; font-size: 16px; color: var(--blue); font-weight: 700; }
+  .header-right { text-align: right; font-size: 11px; color: var(--text-dim); }
+  .header-right #live-time { display: block; font-size: 16px; color: var(--blue); font-weight: 700; }
 
-  /* Sync indicator */
   #sync-status {
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    padding: 2px 8px;
-    border: 1px solid var(--border);
-    margin-top: 4px;
-    display: inline-block;
+    font-size: 10px; letter-spacing: 0.1em; padding: 2px 8px;
+    border: 1px solid var(--border); margin-top: 4px; display: inline-block;
   }
-  #sync-status.ok { color: var(--green); border-color: var(--green); }
-  #sync-status.err { color: var(--red); border-color: var(--red); }
+  #sync-status.ok  { color: var(--green); border-color: var(--green); }
+  #sync-status.err { color: var(--red);   border-color: var(--red);   }
   #sync-status.loading { color: var(--amber); border-color: var(--amber); }
 
+  .user-pill {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 11px; color: var(--text-dim);
+    border: 1px solid var(--border); padding: 2px 8px; margin-top: 4px;
+  }
+  .user-pill img { width: 16px; height: 16px; border-radius: 50%; }
+  .btn-signout {
+    background: none; border: none; color: var(--red); font-family: var(--font);
+    font-size: 10px; cursor: pointer; letter-spacing: 0.08em; padding: 0; margin-left: 4px;
+  }
+  .btn-signout:hover { text-decoration: underline; }
+
   nav {
-    display: flex;
-    gap: 0;
-    border-bottom: 1px solid var(--border);
-    background: var(--bg2);
-    padding: 0 2rem;
-    overflow-x: auto;
+    display: flex; border-bottom: 1px solid var(--border);
+    background: var(--bg2); padding: 0 2rem; overflow-x: auto;
   }
 
   .tab {
-    padding: 0.6rem 1.2rem;
-    cursor: pointer;
-    font-family: var(--font);
-    font-size: 12px;
-    color: var(--text-dim);
-    border: none;
-    background: none;
-    border-bottom: 2px solid transparent;
-    letter-spacing: 0.08em;
-    transition: color 0.15s, border-color 0.15s;
-    text-transform: uppercase;
-    white-space: nowrap;
+    padding: 0.6rem 1.2rem; cursor: pointer; font-family: var(--font);
+    font-size: 12px; color: var(--text-dim); border: none; background: none;
+    border-bottom: 2px solid transparent; letter-spacing: 0.08em;
+    transition: color 0.15s, border-color 0.15s; text-transform: uppercase; white-space: nowrap;
   }
   .tab:hover { color: var(--text); }
   .tab.active { color: var(--cyan); border-bottom-color: var(--cyan); }
 
   main { max-width: 900px; margin: 0 auto; padding: 1.5rem 2rem; }
-
   .panel { display: none; }
   .panel.active { display: block; }
 
   .section-label {
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    margin-bottom: 0.75rem;
+    font-size: 10px; letter-spacing: 0.15em; color: var(--text-muted);
+    text-transform: uppercase; margin-bottom: 0.75rem;
   }
   .section-label::before { content: '// '; color: var(--blue-dim); }
 
   .term-box {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    padding: 1.25rem;
-    margin-bottom: 1.25rem;
+    background: var(--bg2); border: 1px solid var(--border);
+    padding: 1.25rem; margin-bottom: 1.25rem;
   }
   .term-box:hover { border-color: var(--border-bright); }
 
@@ -138,34 +180,21 @@
   label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); }
 
   input, textarea, select {
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    color: var(--text);
-    font-family: var(--font);
-    font-size: 13px;
-    padding: 0.5rem 0.75rem;
-    outline: none;
-    transition: border-color 0.15s;
-    width: 100%;
+    background: var(--bg3); border: 1px solid var(--border); color: var(--text);
+    font-family: var(--font); font-size: 13px; padding: 0.5rem 0.75rem;
+    outline: none; transition: border-color 0.15s; width: 100%;
   }
   input:focus, textarea:focus, select:focus { border-color: var(--blue); }
   select option { background: var(--bg3); }
   textarea { resize: vertical; min-height: 60px; }
 
   .btn {
-    background: none;
-    border: 1px solid var(--blue);
-    color: var(--blue);
-    font-family: var(--font);
-    font-size: 12px;
-    padding: 0.5rem 1.25rem;
-    cursor: pointer;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    background: none; border: 1px solid var(--blue); color: var(--blue);
+    font-family: var(--font); font-size: 12px; padding: 0.5rem 1.25rem;
+    cursor: pointer; letter-spacing: 0.1em; text-transform: uppercase;
     transition: background 0.15s, color 0.15s;
   }
   .btn:hover { background: var(--blue); color: var(--bg); }
-  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
   .btn-danger { border-color: var(--red); color: var(--red); }
   .btn-danger:hover { background: var(--red); color: var(--bg); }
   .btn-green { border-color: var(--green); color: var(--green); }
@@ -176,24 +205,19 @@
   #status-msg { font-size: 12px; color: var(--green); min-height: 1.2em; letter-spacing: 0.05em; }
 
   .cat-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 0.75rem;
-    margin-bottom: 1.25rem;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.75rem; margin-bottom: 1.25rem;
   }
 
   .cat-card {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    padding: 0.75rem 1rem;
-    transition: border-color 0.15s, background 0.15s;
-    position: relative;
+    background: var(--bg2); border: 1px solid var(--border);
+    padding: 0.75rem 1rem; transition: border-color 0.15s, background 0.15s; position: relative;
   }
   .cat-card:hover { border-color: var(--blue-dim); background: var(--bg3); }
   .cat-card.in-jail { border-color: var(--red); }
 
   .cat-name { font-size: 14px; font-weight: 700; color: var(--blue-bright); letter-spacing: 0.05em; }
-  .cat-stats { font-size: 10px; color: var(--text-dim); margin-top: 0.3rem; letter-spacing: 0.05em; }
+  .cat-stats { font-size: 10px; color: var(--text-dim); margin-top: 0.3rem; }
 
   .cat-badge {
     position: absolute; top: 0.5rem; right: 0.5rem;
@@ -205,42 +229,41 @@
 
   .log-table { width: 100%; border-collapse: collapse; font-size: 12px; }
   .log-table th {
-    text-align: left; padding: 0.4rem 0.75rem;
-    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    text-align: left; padding: 0.4rem 0.75rem; font-size: 10px;
+    letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--text-dim); border-bottom: 1px solid var(--border-bright);
   }
-  .log-table td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text); }
+  .log-table td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
   .log-table tr:hover td { background: var(--bg3); }
   .log-table .cat-col { color: var(--blue-bright); font-weight: 700; }
   .log-table .time-col { color: var(--amber); white-space: nowrap; }
-  .log-table .dur-col { color: var(--cyan); white-space: nowrap; }
+  .log-table .dur-col  { color: var(--cyan); white-space: nowrap; }
   .log-table .record-row .cat-col { color: var(--amber); }
 
   .lb-row {
     display: flex; align-items: center; gap: 1rem;
-    padding: 0.6rem 1rem; border-bottom: 1px solid var(--border);
-    transition: background 0.1s;
+    padding: 0.6rem 1rem; border-bottom: 1px solid var(--border); transition: background 0.1s;
   }
   .lb-row:hover { background: var(--bg3); }
   .lb-rank { font-size: 11px; color: var(--text-muted); min-width: 24px; text-align: right; }
-  .lb-rank.gold { color: var(--amber); font-weight: 700; font-size: 14px; }
+  .lb-rank.gold   { color: var(--amber); font-weight: 700; font-size: 14px; }
   .lb-rank.silver { color: #aab8cc; font-weight: 700; }
   .lb-rank.bronze { color: #8a6a40; font-weight: 700; }
-  .lb-name { flex: 1; font-weight: 700; font-size: 14px; color: var(--blue-bright); letter-spacing: 0.04em; }
+  .lb-name  { flex: 1; font-weight: 700; font-size: 14px; color: var(--blue-bright); }
   .lb-bar-wrap { flex: 2; height: 6px; background: var(--bg3); border: 1px solid var(--border); overflow: hidden; }
-  .lb-bar { height: 100%; background: var(--blue-dim); transition: width 0.4s; }
+  .lb-bar   { height: 100%; background: var(--blue-dim); transition: width 0.4s; }
   .lb-row:nth-child(1) .lb-bar { background: var(--amber); }
   .lb-row:nth-child(2) .lb-bar { background: #6a8aaa; }
   .lb-row:nth-child(3) .lb-bar { background: #6a5030; }
-  .lb-stat { text-align: right; font-size: 11px; min-width: 80px; color: var(--text-dim); }
+  .lb-stat  { text-align: right; font-size: 11px; min-width: 80px; color: var(--text-dim); }
   .lb-stat strong { display: block; font-size: 13px; color: var(--text); }
 
   .inmate-row {
     display: flex; align-items: center; gap: 1rem;
     padding: 0.6rem 1rem; border-bottom: 1px solid var(--border);
   }
-  .inmate-name { font-weight: 700; color: var(--red); min-width: 120px; letter-spacing: 0.05em; }
-  .inmate-since { font-size: 11px; color: var(--text-dim); flex: 1; }
+  .inmate-name    { font-weight: 700; color: var(--red); min-width: 120px; }
+  .inmate-since   { font-size: 11px; color: var(--text-dim); flex: 1; }
   .inmate-elapsed { font-size: 11px; color: var(--amber); min-width: 80px; text-align: right; font-weight: 700; }
 
   .empty {
@@ -256,132 +279,153 @@
     nav { padding: 0 0.5rem; }
     .form-grid { grid-template-columns: 1fr; }
     .tab { padding: 0.6rem 0.75rem; font-size: 11px; }
+    .login-box { padding: 2rem 1.5rem; }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="header-top">
-    <div>
-      <div class="logo">FELINE JUSTICE DEPARTMENT &mdash; TERMINAL v2.0</div>
-      <h1>CAT <span>JAIL</span> SYSTEM</h1>
-      <div class="subtitle">INCARCERATION &amp; BEHAVIORAL TRACKING</div>
-      <span id="sync-status" class="loading">⟳ CONNECTING...</span>
-    </div>
-    <div class="clock">
-      <span id="live-time">--:--:--</span>
-      <span id="live-date">----/--/--</span>
-    </div>
+<!-- ── LOGIN SCREEN ── -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="logo">FELINE JUSTICE DEPARTMENT</div>
+    <h2>CAT <span>JAIL</span> SYSTEM</h2>
+    <p>AUTHORIZED PERSONNEL ONLY</p>
+    <button class="btn-google" id="btn-google-login">
+      <svg width="16" height="16" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z" fill="#4285F4"/>
+        <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853"/>
+        <path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/>
+        <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z" fill="#EA4335"/>
+      </svg>
+      SIGN IN WITH GOOGLE
+    </button>
+    <div class="login-error" id="login-error"></div>
   </div>
-</header>
+</div>
 
-<nav>
-  <button class="tab active" onclick="switchTab('book')">BOOK CAT</button>
-  <button class="tab" onclick="switchTab('inmates')">CURRENT INMATES</button>
-  <button class="tab" onclick="switchTab('logs')">JAIL LOG</button>
-  <button class="tab" onclick="switchTab('shame')">WALL OF SHAME</button>
-  <button class="tab" onclick="switchTab('cats')">MANAGE CATS</button>
-</nav>
+<!-- ── APP SCREEN ── -->
+<div id="app-screen">
+  <header>
+    <div class="header-top">
+      <div>
+        <div class="logo-sm">FELINE JUSTICE DEPARTMENT &mdash; TERMINAL v2.0</div>
+        <h1>CAT <span>JAIL</span> SYSTEM</h1>
+        <div class="subtitle">INCARCERATION &amp; BEHAVIORAL TRACKING</div>
+        <span id="sync-status" class="loading">⟳ CONNECTING...</span>
+      </div>
+      <div class="header-right">
+        <span id="live-time">--:--:--</span>
+        <span id="live-date">----/--/--</span>
+        <div id="user-pill-wrap"></div>
+      </div>
+    </div>
+  </header>
 
-<main>
+  <nav>
+    <button class="tab active" onclick="switchTab('book')">BOOK CAT</button>
+    <button class="tab" onclick="switchTab('inmates')">CURRENT INMATES</button>
+    <button class="tab" onclick="switchTab('logs')">JAIL LOG</button>
+    <button class="tab" onclick="switchTab('shame')">WALL OF SHAME</button>
+    <button class="tab" onclick="switchTab('cats')">MANAGE CATS</button>
+  </nav>
 
-  <!-- BOOK CAT -->
-  <div id="panel-book" class="panel active">
-    <div class="section-label">New Arrest</div>
-    <div class="term-box">
-      <div class="form-grid">
-        <div class="form-group">
-          <label>Select Cat</label>
-          <select id="book-cat"></select>
+  <main>
+
+    <!-- BOOK CAT -->
+    <div id="panel-book" class="panel active">
+      <div class="section-label">New Arrest</div>
+      <div class="term-box">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Select Cat</label>
+            <select id="book-cat"></select>
+          </div>
+          <div class="form-group">
+            <label>Date &amp; Time of Arrest</label>
+            <input type="datetime-local" id="book-start">
+          </div>
+          <div class="form-group full">
+            <label>Crime / Reason</label>
+            <textarea id="book-reason" placeholder="e.g. Knocked over the water glass for the 4th time today"></textarea>
+          </div>
         </div>
-        <div class="form-group">
-          <label>Date &amp; Time of Arrest</label>
-          <input type="datetime-local" id="book-start">
-        </div>
-        <div class="form-group full">
-          <label>Crime / Reason</label>
-          <textarea id="book-reason" placeholder="e.g. Knocked over the water glass for the 4th time today"></textarea>
-        </div>
-      </div>
-      <div class="btn-row">
-        <button class="btn" id="btn-arrest" onclick="bookCat()">ARREST CAT</button>
-        <span id="status-msg"></span>
-      </div>
-    </div>
-    <div class="section-label">Current Inmates</div>
-    <div id="quick-inmates"></div>
-  </div>
-
-  <!-- CURRENT INMATES -->
-  <div id="panel-inmates" class="panel">
-    <div class="section-label">Cats Currently In Jail</div>
-    <div class="term-box" style="padding: 0;">
-      <div id="inmates-list"></div>
-    </div>
-  </div>
-
-  <!-- JAIL LOG -->
-  <div id="panel-logs" class="panel">
-    <div class="section-label">Full Incarceration Log</div>
-    <div class="term-box" style="padding: 0.75rem;">
-      <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.75rem;">
-        <select id="filter-cat" onchange="renderLogs()" style="max-width:200px;">
-          <option value="">ALL CATS</option>
-        </select>
-        <button class="btn btn-sm" onclick="exportCSV()">EXPORT CSV</button>
-      </div>
-      <div style="overflow-x:auto;">
-        <table class="log-table">
-          <thead>
-            <tr>
-              <th>#</th><th>Cat</th><th>Crime</th><th>Arrested</th><th>Released</th><th>Duration</th><th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="log-tbody"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- WALL OF SHAME -->
-  <div id="panel-shame" class="panel">
-    <div class="section-label">Wall of Shame &mdash; Leaderboard</div>
-    <div class="term-box" style="padding: 0;"><div id="shame-board"></div></div>
-    <div class="section-label" style="margin-top:1.25rem;">Record &mdash; Longest Single Sentence</div>
-    <div class="term-box"><div id="shame-record"></div></div>
-  </div>
-
-  <!-- MANAGE CATS -->
-  <div id="panel-cats" class="panel">
-    <div class="section-label">Add New Cat</div>
-    <div class="term-box">
-      <div class="form-grid">
-        <div class="form-group">
-          <label>Cat Name</label>
-          <input type="text" id="new-cat-name" placeholder="e.g. Chairman Meow" onkeydown="if(event.key==='Enter')addCat()">
+        <div class="btn-row">
+          <button class="btn" onclick="bookCat()">ARREST CAT</button>
+          <span id="status-msg"></span>
         </div>
       </div>
-      <div class="btn-row">
-        <button class="btn" onclick="addCat()">ADD CAT</button>
-        <span id="cat-status"></span>
+      <div class="section-label">Current Inmates</div>
+      <div id="quick-inmates"></div>
+    </div>
+
+    <!-- CURRENT INMATES -->
+    <div id="panel-inmates" class="panel">
+      <div class="section-label">Cats Currently In Jail</div>
+      <div class="term-box" style="padding:0;"><div id="inmates-list"></div></div>
+    </div>
+
+    <!-- JAIL LOG -->
+    <div id="panel-logs" class="panel">
+      <div class="section-label">Full Incarceration Log</div>
+      <div class="term-box" style="padding:0.75rem;">
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+          <select id="filter-cat" onchange="renderLogs()" style="max-width:200px;"><option value="">ALL CATS</option></select>
+          <button class="btn btn-sm" onclick="exportCSV()">EXPORT CSV</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="log-table">
+            <thead><tr><th>#</th><th>Cat</th><th>Crime</th><th>Arrested</th><th>Released</th><th>Duration</th><th>Action</th></tr></thead>
+            <tbody id="log-tbody"></tbody>
+          </table>
+        </div>
       </div>
     </div>
-    <div class="section-label">Registered Cats</div>
-    <div class="term-box" style="padding: 0.5rem;">
-      <div class="cat-grid" id="cat-grid"></div>
-    </div>
-  </div>
 
-</main>
+    <!-- WALL OF SHAME -->
+    <div id="panel-shame" class="panel">
+      <div class="section-label">Wall of Shame &mdash; Leaderboard</div>
+      <div class="term-box" style="padding:0;"><div id="shame-board"></div></div>
+      <div class="section-label" style="margin-top:1.25rem;">Record &mdash; Longest Single Sentence</div>
+      <div class="term-box"><div id="shame-record"></div></div>
+    </div>
+
+    <!-- MANAGE CATS -->
+    <div id="panel-cats" class="panel">
+      <div class="section-label">Add New Cat</div>
+      <div class="term-box">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Cat Name</label>
+            <input type="text" id="new-cat-name" placeholder="e.g. Chairman Meow" onkeydown="if(event.key==='Enter')addCat()">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="addCat()">ADD CAT</button>
+          <span id="cat-status"></span>
+        </div>
+      </div>
+      <div class="section-label">Registered Cats</div>
+      <div class="term-box" style="padding:0.5rem;"><div class="cat-grid" id="cat-grid"></div></div>
+    </div>
+
+  </main>
+</div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+import {
+  getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
 import {
   getFirestore, collection, doc,
   onSnapshot, addDoc, updateDoc, deleteDoc,
   query, orderBy, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+
+// ── CONFIG — replace ALLOWED_EMAIL with your Google address ──────
+const ALLOWED_EMAIL = "__ALLOWED_EMAIL__";
+// ────────────────────────────────────────────────────────────────
 
 const firebaseConfig = {
   apiKey: "AIzaSyCJl4AKFpRTzg7um6Fr2vxyHADMRdwJ9x0",
@@ -393,332 +437,327 @@ const firebaseConfig = {
   measurementId: "G-Q083494C1F"
 };
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db   = getFirestore(app);
 
-// Live state
-let cats = [];
-let logs = [];
+let cats = [], logs = [];
+let unsubCats = null, unsubLogs = null;
 
-const syncEl = document.getElementById('sync-status');
-function setSynced() { syncEl.className = 'ok'; syncEl.textContent = '✓ SYNCED'; }
-function setSyncing() { syncEl.className = 'loading'; syncEl.textContent = '⟳ SYNCING...'; }
-function setSyncErr() { syncEl.className = 'err'; syncEl.textContent = '✗ OFFLINE'; }
+// ── Auth ─────────────────────────────────────────────────────────
+document.getElementById('btn-google-login').addEventListener('click', async () => {
+  const provider = new GoogleAuthProvider();
+  try {
+    await signInWithPopup(auth, provider);
+  } catch (e) {
+    document.getElementById('login-error').textContent = '> AUTH ERROR: ' + e.message;
+  }
+});
 
-// ── Realtime listeners ──────────────────────────────────────────
-onSnapshot(
-  query(collection(db, 'cats'), orderBy('createdAt')),
-  snap => {
-    cats = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    setSynced();
-    refreshSelects();
-    renderCatGrid();
-    renderQuickInmates();
-    if (document.getElementById('panel-inmates').classList.contains('active')) renderInmates();
-    if (document.getElementById('panel-shame').classList.contains('active')) renderShame();
-  },
-  () => setSyncErr()
-);
+onAuthStateChanged(auth, user => {
+  if (user && user.email === ALLOWED_EMAIL) {
+    showApp(user);
+  } else if (user) {
+    // Signed in but wrong account
+    signOut(auth);
+    document.getElementById('login-error').textContent =
+      '> ACCESS DENIED: ' + user.email + ' IS NOT AUTHORIZED';
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('app-screen').style.display = 'none';
+  } else {
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('app-screen').style.display = 'none';
+    if (unsubCats) { unsubCats(); unsubCats = null; }
+    if (unsubLogs) { unsubLogs(); unsubLogs = null; }
+  }
+});
 
-onSnapshot(
-  query(collection(db, 'logs'), orderBy('start', 'desc')),
-  snap => {
-    logs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    setSynced();
-    renderQuickInmates();
-    if (document.getElementById('panel-inmates').classList.contains('active')) renderInmates();
-    if (document.getElementById('panel-logs').classList.contains('active')) renderLogs();
-    if (document.getElementById('panel-shame').classList.contains('active')) renderShame();
-    if (document.getElementById('panel-cats').classList.contains('active')) renderCatGrid();
-  },
-  () => setSyncErr()
-);
+function showApp(user) {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app-screen').style.display = 'block';
 
-// ── Helpers ─────────────────────────────────────────────────────
+  // User pill
+  const pill = document.getElementById('user-pill-wrap');
+  pill.innerHTML = `<div class="user-pill">
+    ${user.photoURL ? `<img src="${user.photoURL}" alt="">` : ''}
+    <span>${user.email}</span>
+    <button class="btn-signout" onclick="doSignOut()">SIGN OUT</button>
+  </div>`;
+
+  startListeners();
+  document.getElementById('book-start').value = nowLocalInput();
+}
+
+window.doSignOut = () => signOut(auth);
+
+// ── Firestore listeners ──────────────────────────────────────────
+function startListeners() {
+  setSyncing();
+  unsubCats = onSnapshot(
+    query(collection(db, 'cats'), orderBy('createdAt')),
+    snap => {
+      cats = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      setSynced();
+      refreshSelects(); renderCatGrid(); renderQuickInmates();
+      if (active('inmates')) renderInmates();
+      if (active('shame'))   renderShame();
+    },
+    () => setSyncErr()
+  );
+
+  unsubLogs = onSnapshot(
+    query(collection(db, 'logs'), orderBy('start', 'desc')),
+    snap => {
+      logs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      setSynced();
+      renderQuickInmates();
+      if (active('inmates')) renderInmates();
+      if (active('logs'))    renderLogs();
+      if (active('shame'))   renderShame();
+      if (active('cats'))    renderCatGrid();
+    },
+    () => setSyncErr()
+  );
+}
+
+function active(name) {
+  const el = document.getElementById('panel-' + name);
+  return el && el.classList.contains('active');
+}
+
+// ── Sync indicator ───────────────────────────────────────────────
+const syncEl = () => document.getElementById('sync-status');
+function setSynced()  { const e=syncEl(); if(e){e.className='ok';     e.textContent='✓ SYNCED';} }
+function setSyncing() { const e=syncEl(); if(e){e.className='loading';e.textContent='⟳ SYNCING...';} }
+function setSyncErr() { const e=syncEl(); if(e){e.className='err';    e.textContent='✗ OFFLINE';} }
+
+// ── Helpers ──────────────────────────────────────────────────────
 function fmtDuration(ms) {
   if (!ms || ms < 0) return '--';
-  const s = Math.floor(ms / 1000), m = Math.floor(s / 60), h = Math.floor(m / 60), d = Math.floor(h / 24);
-  if (d > 0) return d + 'd ' + (h % 24) + 'h ' + (m % 60) + 'm';
-  if (h > 0) return h + 'h ' + (m % 60) + 'm';
-  if (m > 0) return m + 'm ' + (s % 60) + 's';
-  return s + 's';
+  const s=Math.floor(ms/1000), m=Math.floor(s/60), h=Math.floor(m/60), d=Math.floor(h/24);
+  if (d>0) return d+'d '+(h%24)+'h '+(m%60)+'m';
+  if (h>0) return h+'h '+(m%60)+'m';
+  if (m>0) return m+'m '+(s%60)+'s';
+  return s+'s';
 }
 
 function fmtDateTime(iso) {
   if (!iso) return '--';
-  const d = new Date(iso);
-  return d.getFullYear() + '/' +
-    String(d.getMonth()+1).padStart(2,'0') + '/' +
-    String(d.getDate()).padStart(2,'0') + ' ' +
-    String(d.getHours()).padStart(2,'0') + ':' +
-    String(d.getMinutes()).padStart(2,'0');
+  const d=new Date(iso);
+  return d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')+' '+
+    String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
 }
 
 function nowISO() { return new Date().toISOString(); }
 function nowLocalInput() {
-  const d = new Date();
-  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
   return d.toISOString().slice(0,16);
 }
 
 // ── Clock ────────────────────────────────────────────────────────
 function updateClock() {
-  const n = new Date();
-  document.getElementById('live-time').textContent =
-    String(n.getHours()).padStart(2,'0') + ':' + String(n.getMinutes()).padStart(2,'0') + ':' + String(n.getSeconds()).padStart(2,'0');
-  document.getElementById('live-date').textContent =
-    n.getFullYear() + '/' + String(n.getMonth()+1).padStart(2,'0') + '/' + String(n.getDate()).padStart(2,'0');
+  const n=new Date();
+  const t=document.getElementById('live-time'), dt=document.getElementById('live-date');
+  if(t) t.textContent=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')+':'+String(n.getSeconds()).padStart(2,'0');
+  if(dt) dt.textContent=n.getFullYear()+'/'+String(n.getMonth()+1).padStart(2,'0')+'/'+String(n.getDate()).padStart(2,'0');
 }
-setInterval(updateClock, 1000);
-updateClock();
+setInterval(updateClock, 1000); updateClock();
 
 // ── Live elapsed ─────────────────────────────────────────────────
 setInterval(() => {
-  logs.filter(l => !l.end).forEach(l => {
-    const ms = Date.now() - new Date(l.start).getTime();
+  logs.filter(l=>!l.end).forEach(l => {
+    const ms=Date.now()-new Date(l.start).getTime();
     ['elapsed-','inf-elapsed-'].forEach(p => {
-      const el = document.getElementById(p + l.id);
-      if (el) el.textContent = fmtDuration(ms);
+      const el=document.getElementById(p+l.id);
+      if (el) el.textContent=fmtDuration(ms);
     });
   });
 }, 1000);
 
 // ── Tab switching ────────────────────────────────────────────────
-window.switchTab = function(name) {
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.getElementById('panel-' + name).classList.add('active');
-  const tabs = ['book','inmates','logs','shame','cats'];
+window.switchTab = name => {
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  const tabs=['book','inmates','logs','shame','cats'];
   document.querySelectorAll('.tab')[tabs.indexOf(name)].classList.add('active');
-  if (name === 'logs') renderLogs();
-  if (name === 'shame') renderShame();
-  if (name === 'inmates') renderInmates();
-  if (name === 'cats') renderCatGrid();
-  if (name === 'book') renderQuickInmates();
+  if (name==='logs')    renderLogs();
+  if (name==='shame')   renderShame();
+  if (name==='inmates') renderInmates();
+  if (name==='cats')    renderCatGrid();
+  if (name==='book')    renderQuickInmates();
 };
 
 // ── Selects ───────────────────────────────────────────────────────
 function refreshSelects() {
-  const bc = document.getElementById('book-cat');
-  const fc = document.getElementById('filter-cat');
-  const prevBook = bc.value, prevFilter = fc.value;
-  bc.innerHTML = '<option value="">-- SELECT CAT --</option>';
-  fc.innerHTML = '<option value="">ALL CATS</option>';
+  const bc=document.getElementById('book-cat'), fc=document.getElementById('filter-cat');
+  if (!bc||!fc) return;
+  const pb=bc.value, pf=fc.value;
+  bc.innerHTML='<option value="">-- SELECT CAT --</option>';
+  fc.innerHTML='<option value="">ALL CATS</option>';
   cats.forEach(c => {
-    bc.innerHTML += `<option value="${c.id}">${c.name}</option>`;
-    fc.innerHTML += `<option value="${c.id}">${c.name}</option>`;
+    bc.innerHTML+=`<option value="${c.id}">${c.name}</option>`;
+    fc.innerHTML+=`<option value="${c.id}">${c.name}</option>`;
   });
-  bc.value = prevBook;
-  fc.value = prevFilter;
+  bc.value=pb; fc.value=pf;
 }
 
 // ── Add cat ───────────────────────────────────────────────────────
-window.addCat = async function() {
-  const inp = document.getElementById('new-cat-name');
-  const name = inp.value.trim();
-  const statusEl = document.getElementById('cat-status');
+window.addCat = async () => {
+  const inp=document.getElementById('new-cat-name');
+  const name=inp.value.trim(), statusEl=document.getElementById('cat-status');
   if (!name) return;
-  if (cats.find(c => c.name.toLowerCase() === name.toLowerCase())) {
-    statusEl.style.color = 'var(--red)'; statusEl.textContent = '> CAT ALREADY EXISTS'; return;
+  if (cats.find(c=>c.name.toLowerCase()===name.toLowerCase())) {
+    statusEl.style.color='var(--red)'; statusEl.textContent='> CAT ALREADY EXISTS'; return;
   }
   setSyncing();
-  await addDoc(collection(db, 'cats'), { name, createdAt: serverTimestamp() });
-  inp.value = '';
-  statusEl.style.color = 'var(--green)';
-  statusEl.textContent = '> ' + name.toUpperCase() + ' ADDED TO DATABASE';
-  setTimeout(() => { statusEl.textContent = ''; }, 3000);
+  await addDoc(collection(db,'cats'),{name, createdAt: serverTimestamp()});
+  inp.value='';
+  statusEl.style.color='var(--green)';
+  statusEl.textContent='> '+name.toUpperCase()+' ADDED TO DATABASE';
+  setTimeout(()=>{statusEl.textContent='';},3000);
 };
 
-// ── Remove cat ────────────────────────────────────────────────────
-window.removeCat = async function(id) {
+window.removeCat = async id => {
   if (!confirm('Remove this cat? Logs will be kept.')) return;
-  setSyncing();
-  await deleteDoc(doc(db, 'cats', id));
+  setSyncing(); await deleteDoc(doc(db,'cats',id));
 };
 
-// ── Render cat grid ───────────────────────────────────────────────
 function renderCatGrid() {
-  const grid = document.getElementById('cat-grid');
-  if (!grid) return;
-  if (!cats.length) { grid.innerHTML = '<div class="empty">NO CATS REGISTERED. ADD SOME ABOVE.</div>'; return; }
-  grid.innerHTML = cats.map(c => {
-    const catLogs = logs.filter(l => l.catId === c.id);
-    const inJail = catLogs.find(l => !l.end);
-    const total = catLogs.length;
-    return `<div class="cat-card${inJail ? ' in-jail' : ''}">
-      <span class="cat-badge ${inJail ? 'badge-jail' : 'badge-free'}">${inJail ? 'IN JAIL' : 'FREE'}</span>
+  const grid=document.getElementById('cat-grid'); if(!grid) return;
+  if (!cats.length) { grid.innerHTML='<div class="empty">NO CATS REGISTERED.</div>'; return; }
+  grid.innerHTML=cats.map(c => {
+    const cl=logs.filter(l=>l.catId===c.id), inJail=cl.find(l=>!l.end);
+    return `<div class="cat-card${inJail?' in-jail':''}">
+      <span class="cat-badge ${inJail?'badge-jail':'badge-free'}">${inJail?'IN JAIL':'FREE'}</span>
       <div class="cat-name">${c.name}</div>
-      <div class="cat-stats">${total} offense${total!==1?'s':''}</div>
-      <div style="margin-top:0.5rem;">
-        <button class="btn btn-sm btn-danger" onclick="removeCat('${c.id}')">REMOVE</button>
-      </div>
+      <div class="cat-stats">${cl.length} offense${cl.length!==1?'s':''}</div>
+      <div style="margin-top:0.5rem;"><button class="btn btn-sm btn-danger" onclick="removeCat('${c.id}')">REMOVE</button></div>
     </div>`;
   }).join('');
 }
 
-// ── Book a cat ────────────────────────────────────────────────────
-window.bookCat = async function() {
-  const catId = document.getElementById('book-cat').value;
-  const reason = document.getElementById('book-reason').value.trim();
-  const startVal = document.getElementById('book-start').value;
-  const msg = document.getElementById('status-msg');
-
-  if (!catId) { msg.style.color='var(--red)'; msg.textContent = '> SELECT A CAT'; return; }
-  if (!reason) { msg.style.color='var(--red)'; msg.textContent = '> ENTER A CRIME/REASON'; return; }
-
-  const cat = cats.find(c => c.id === catId);
-  const alreadyIn = logs.find(l => l.catId === catId && !l.end);
-  if (alreadyIn) { msg.style.color='var(--red)'; msg.textContent = '> ' + cat.name.toUpperCase() + ' IS ALREADY IN JAIL'; return; }
-
-  const start = startVal ? new Date(startVal).toISOString() : nowISO();
+// ── Book ─────────────────────────────────────────────────────────
+window.bookCat = async () => {
+  const catId=document.getElementById('book-cat').value;
+  const reason=document.getElementById('book-reason').value.trim();
+  const startVal=document.getElementById('book-start').value;
+  const msg=document.getElementById('status-msg');
+  if (!catId) { msg.style.color='var(--red)'; msg.textContent='> SELECT A CAT'; return; }
+  if (!reason) { msg.style.color='var(--red)'; msg.textContent='> ENTER A CRIME/REASON'; return; }
+  const cat=cats.find(c=>c.id===catId);
+  if (logs.find(l=>l.catId===catId&&!l.end)) {
+    msg.style.color='var(--red)'; msg.textContent='> '+cat.name.toUpperCase()+' IS ALREADY IN JAIL'; return;
+  }
   setSyncing();
-  await addDoc(collection(db, 'logs'), { catId, catName: cat.name, reason, start, end: null });
-
-  msg.style.color = 'var(--green)';
-  msg.textContent = '> ' + cat.name.toUpperCase() + ' ARRESTED. JAILED.';
-  document.getElementById('book-reason').value = '';
-  document.getElementById('book-start').value = nowLocalInput();
-  setTimeout(() => { msg.textContent = ''; }, 4000);
+  await addDoc(collection(db,'logs'),{catId, catName:cat.name, reason, start: startVal?new Date(startVal).toISOString():nowISO(), end:null});
+  msg.style.color='var(--green)'; msg.textContent='> '+cat.name.toUpperCase()+' ARRESTED. JAILED.';
+  document.getElementById('book-reason').value='';
+  document.getElementById('book-start').value=nowLocalInput();
+  setTimeout(()=>{msg.textContent='';},4000);
 };
 
-// ── Release cat ───────────────────────────────────────────────────
-window.releaseCat = async function(logId) {
-  setSyncing();
-  await updateDoc(doc(db, 'logs', logId), { end: nowISO() });
+window.releaseCat = async logId => {
+  setSyncing(); await updateDoc(doc(db,'logs',logId),{end:nowISO()});
 };
 
-// ── Quick inmates (book tab) ───────────────────────────────────────
 function renderQuickInmates() {
-  const active = logs.filter(l => !l.end);
-  const el = document.getElementById('quick-inmates');
-  if (!el) return;
-  if (!active.length) { el.innerHTML = '<div class="empty">NO CATS CURRENTLY IN JAIL.</div>'; return; }
-  el.innerHTML = `<div class="term-box" style="padding:0;">` +
-    active.map(l => `<div class="inmate-row">
+  const active=logs.filter(l=>!l.end), el=document.getElementById('quick-inmates'); if(!el) return;
+  if (!active.length) { el.innerHTML='<div class="empty">NO CATS CURRENTLY IN JAIL.</div>'; return; }
+  el.innerHTML=`<div class="term-box" style="padding:0;">`+
+    active.map(l=>`<div class="inmate-row">
       <div class="inmate-name">${l.catName}</div>
       <div class="inmate-since">since ${fmtDateTime(l.start)}<br><span style="font-size:10px;color:var(--text-muted);">${l.reason}</span></div>
-      <div class="inmate-elapsed" id="elapsed-${l.id}">${fmtDuration(Date.now() - new Date(l.start).getTime())}</div>
+      <div class="inmate-elapsed" id="elapsed-${l.id}">${fmtDuration(Date.now()-new Date(l.start).getTime())}</div>
       <button class="btn btn-sm btn-green" onclick="releaseCat('${l.id}')">RELEASE</button>
-    </div>`).join('') + `</div>`;
+    </div>`).join('')+`</div>`;
 }
 
-// ── Full inmates panel ────────────────────────────────────────────
 function renderInmates() {
-  const active = logs.filter(l => !l.end);
-  const el = document.getElementById('inmates-list');
-  if (!el) return;
-  if (!active.length) { el.innerHTML = '<div class="empty" style="margin:1rem;">NO CATS CURRENTLY IN JAIL.</div>'; return; }
-  el.innerHTML = active.map(l => `<div class="inmate-row">
+  const active=logs.filter(l=>!l.end), el=document.getElementById('inmates-list'); if(!el) return;
+  if (!active.length) { el.innerHTML='<div class="empty" style="margin:1rem;">NO CATS CURRENTLY IN JAIL.</div>'; return; }
+  el.innerHTML=active.map(l=>`<div class="inmate-row">
     <div class="inmate-name">${l.catName}</div>
     <div class="inmate-since">Arrested ${fmtDateTime(l.start)}<br><span style="font-size:10px;color:var(--text-muted);">${l.reason}</span></div>
-    <div class="inmate-elapsed" id="inf-elapsed-${l.id}">${fmtDuration(Date.now() - new Date(l.start).getTime())}</div>
+    <div class="inmate-elapsed" id="inf-elapsed-${l.id}">${fmtDuration(Date.now()-new Date(l.start).getTime())}</div>
     <button class="btn btn-sm btn-green" onclick="releaseCat('${l.id}')">RELEASE</button>
   </div>`).join('');
 }
 
-// ── Logs panel ────────────────────────────────────────────────────
-window.renderLogs = function() {
-  const filterCat = document.getElementById('filter-cat').value;
-  const filtered = filterCat ? logs.filter(l => l.catId === filterCat) : logs;
-  const tbody = document.getElementById('log-tbody');
-
-  const completed = logs.filter(l => l.end);
-  let recordId = null;
+window.renderLogs = () => {
+  const filterCat=document.getElementById('filter-cat').value;
+  const filtered=filterCat?logs.filter(l=>l.catId===filterCat):logs;
+  const tbody=document.getElementById('log-tbody');
+  const completed=logs.filter(l=>l.end);
+  let recordId=null;
   if (completed.length) {
-    const rec = completed.reduce((a, b) =>
-      (new Date(b.end) - new Date(b.start)) > (new Date(a.end) - new Date(a.start)) ? b : a);
-    recordId = rec.id;
+    const rec=completed.reduce((a,b)=>(new Date(b.end)-new Date(b.start))>(new Date(a.end)-new Date(a.start))?b:a);
+    recordId=rec.id;
   }
-
-  if (!filtered.length) {
-    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:1.5rem;">NO RECORDS FOUND</td></tr>';
-    return;
-  }
-
-  tbody.innerHTML = filtered.map((l, i) => {
-    const dur = l.end ? fmtDuration(new Date(l.end) - new Date(l.start)) : '<span style="color:var(--red)">IN JAIL</span>';
-    const isRecord = l.id === recordId;
-    return `<tr${isRecord ? ' class="record-row"' : ''}>
-      <td style="color:var(--text-muted)">${filtered.length - i}</td>
-      <td class="cat-col">${isRecord ? '★ ' : ''}${l.catName}</td>
+  if (!filtered.length) { tbody.innerHTML='<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:1.5rem;">NO RECORDS FOUND</td></tr>'; return; }
+  tbody.innerHTML=filtered.map((l,i)=>{
+    const dur=l.end?fmtDuration(new Date(l.end)-new Date(l.start)):'<span style="color:var(--red)">IN JAIL</span>';
+    const isRec=l.id===recordId;
+    return `<tr${isRec?' class="record-row"':''}>
+      <td style="color:var(--text-muted)">${filtered.length-i}</td>
+      <td class="cat-col">${isRec?'★ ':''}${l.catName}</td>
       <td style="max-width:220px">${l.reason}</td>
       <td class="time-col">${fmtDateTime(l.start)}</td>
-      <td class="time-col">${l.end ? fmtDateTime(l.end) : '--'}</td>
+      <td class="time-col">${l.end?fmtDateTime(l.end):'--'}</td>
       <td class="dur-col">${dur}</td>
       <td style="white-space:nowrap">
-        ${!l.end ? `<button class="btn btn-sm btn-green" onclick="releaseCat('${l.id}')">RELEASE</button> ` : ''}
+        ${!l.end?`<button class="btn btn-sm btn-green" onclick="releaseCat('${l.id}')">RELEASE</button> `:''}
         <button class="btn btn-sm btn-danger" onclick="deleteLog('${l.id}')">DEL</button>
       </td>
     </tr>`;
   }).join('');
 };
 
-window.deleteLog = async function(id) {
+window.deleteLog = async id => {
   if (!confirm('Delete this log entry?')) return;
-  setSyncing();
-  await deleteDoc(doc(db, 'logs', id));
+  setSyncing(); await deleteDoc(doc(db,'logs',id));
 };
 
-// ── Wall of Shame ─────────────────────────────────────────────────
 function renderShame() {
-  const stats = {};
-  cats.forEach(c => { stats[c.id] = { name: c.name, count: 0, totalMs: 0, longestMs: 0 }; });
-  logs.forEach(l => {
-    if (!stats[l.catId]) stats[l.catId] = { name: l.catName, count: 0, totalMs: 0, longestMs: 0 };
-    const s = stats[l.catId];
-    s.count++;
-    if (l.end) {
-      const ms = new Date(l.end) - new Date(l.start);
-      s.totalMs += ms;
-      if (ms > s.longestMs) s.longestMs = ms;
-    }
+  const stats={};
+  cats.forEach(c=>{stats[c.id]={name:c.name,count:0,totalMs:0};});
+  logs.forEach(l=>{
+    if (!stats[l.catId]) stats[l.catId]={name:l.catName,count:0,totalMs:0};
+    stats[l.catId].count++;
+    if (l.end) stats[l.catId].totalMs+=new Date(l.end)-new Date(l.start);
   });
+  const sorted=Object.values(stats).filter(s=>s.count>0).sort((a,b)=>b.count-a.count||b.totalMs-a.totalMs);
+  const maxCount=sorted.length?sorted[0].count:1;
+  const ranks=['gold','silver','bronze'];
+  const board=document.getElementById('shame-board'); if(!board) return;
+  if (!sorted.length) { board.innerHTML='<div class="empty" style="margin:1rem;">NO ARRESTS RECORDED YET.</div>'; return; }
+  board.innerHTML=sorted.map((s,i)=>`<div class="lb-row">
+    <div class="lb-rank ${i<3?ranks[i]:''}">${i<3?['#1','#2','#3'][i]:i+1}</div>
+    <div class="lb-name">${s.name}</div>
+    <div class="lb-bar-wrap"><div class="lb-bar" style="width:${Math.round(s.count/maxCount*100)}%"></div></div>
+    <div class="lb-stat"><strong>${s.count}</strong>offenses</div>
+    <div class="lb-stat"><strong>${fmtDuration(s.totalMs)}</strong>total time</div>
+  </div>`).join('');
 
-  const sorted = Object.values(stats).filter(s => s.count > 0).sort((a, b) => b.count - a.count || b.totalMs - a.totalMs);
-  const maxCount = sorted.length ? sorted[0].count : 1;
-  const ranks = ['gold','silver','bronze'];
-
-  const board = document.getElementById('shame-board');
-  if (!sorted.length) { board.innerHTML = '<div class="empty" style="margin:1rem;">NO ARRESTS RECORDED YET.</div>'; return; }
-  board.innerHTML = sorted.map((s, i) => {
-    const pct = Math.round((s.count / maxCount) * 100);
-    return `<div class="lb-row">
-      <div class="lb-rank ${i < 3 ? ranks[i] : ''}">${i < 3 ? ['#1','#2','#3'][i] : i+1}</div>
-      <div class="lb-name">${s.name}</div>
-      <div class="lb-bar-wrap"><div class="lb-bar" style="width:${pct}%"></div></div>
-      <div class="lb-stat"><strong>${s.count}</strong>offenses</div>
-      <div class="lb-stat"><strong>${fmtDuration(s.totalMs)}</strong>total time</div>
-    </div>`;
-  }).join('');
-
-  const completed = logs.filter(l => l.end);
-  const rec = document.getElementById('shame-record');
-  if (!completed.length) { rec.innerHTML = '<span style="color:var(--text-muted)">NO COMPLETED SENTENCES ON RECORD.</span>'; return; }
-  const best = completed.reduce((a, b) =>
-    (new Date(b.end) - new Date(b.start)) > (new Date(a.end) - new Date(a.start)) ? b : a);
-  rec.innerHTML = `<div class="record-crown" style="font-size:14px;font-weight:700;color:var(--amber);">${best.catName}</div>
+  const completed=logs.filter(l=>l.end);
+  const rec=document.getElementById('shame-record'); if(!rec) return;
+  if (!completed.length) { rec.innerHTML='<span style="color:var(--text-muted)">NO COMPLETED SENTENCES ON RECORD.</span>'; return; }
+  const best=completed.reduce((a,b)=>(new Date(b.end)-new Date(b.start))>(new Date(a.end)-new Date(a.start))?b:a);
+  rec.innerHTML=`<div class="record-crown" style="font-size:14px;font-weight:700;color:var(--amber);">${best.catName}</div>
     <div style="font-size:11px;color:var(--text-dim);margin:0.3rem 0;">${fmtDateTime(best.start)} &rarr; ${fmtDateTime(best.end)}</div>
-    <div style="font-size:13px;color:var(--cyan);">DURATION: <strong>${fmtDuration(new Date(best.end) - new Date(best.start))}</strong></div>
+    <div style="font-size:13px;color:var(--cyan);">DURATION: <strong>${fmtDuration(new Date(best.end)-new Date(best.start))}</strong></div>
     <div style="font-size:12px;color:var(--text-dim);margin-top:0.4rem;">CRIME: ${best.reason}</div>`;
 }
 
-// ── CSV export ────────────────────────────────────────────────────
-window.exportCSV = function() {
-  const rows = [['#','Cat','Reason','Arrested','Released','Duration(ms)']];
-  [...logs].reverse().forEach((l, i) => {
-    const ms = l.end ? (new Date(l.end) - new Date(l.start)) : '';
-    rows.push([i+1, l.catName, '"' + l.reason.replace(/"/g,'""') + '"', l.start, l.end||'', ms]);
+window.exportCSV = () => {
+  const rows=[['#','Cat','Reason','Arrested','Released','Duration(ms)']];
+  [...logs].reverse().forEach((l,i)=>{
+    rows.push([i+1,l.catName,'"'+l.reason.replace(/"/g,'""')+'"',l.start,l.end||'',l.end?new Date(l.end)-new Date(l.start):'']);
   });
-  const csv = rows.map(r => r.join(',')).join('\n');
-  const a = document.createElement('a');
-  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
-  a.download = 'catjail_log.csv';
-  a.click();
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(rows.map(r=>r.join(',')).join('\n'));
+  a.download='catjail_log.csv'; a.click();
 };
-
-// Init datetime input
-document.getElementById('book-start').value = nowLocalInput();
-
 </script>
 </body>
 </html>
