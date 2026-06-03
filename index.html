@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAT JAIL SYSTEM v1.0</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap');
+
+  :root {
+    --bg: #0a0e1a;
+    --bg2: #0f1526;
+    --bg3: #141c30;
+    --blue: #4a9eff;
+    --blue-dim: #2a5a9a;
+    --blue-bright: #7bbfff;
+    --cyan: #00d4ff;
+    --text: #c8d8f0;
+    --text-dim: #5a7a9a;
+    --text-muted: #3a5070;
+    --border: #1e3050;
+    --border-bright: #2a4470;
+    --red: #ff4a6a;
+    --green: #4aff8a;
+    --amber: #ffaa30;
+    --font: 'IBM Plex Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 13px;
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* Scanlines overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.07) 2px, rgba(0,0,0,0.07) 4px);
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  header {
+    border-bottom: 1px solid var(--border-bright);
+    padding: 1.5rem 2rem 1rem;
+    background: var(--bg2);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .logo {
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+  }
+
+  h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--blue-bright);
+    letter-spacing: 0.05em;
+    margin: 0.25rem 0 0.1rem;
+  }
+
+  h1 span { color: var(--cyan); }
+
+  .subtitle {
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  .clock {
+    text-align: right;
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  .clock #live-time {
+    display: block;
+    font-size: 16px;
+    color: var(--blue);
+    font-weight: 700;
+  }
+
+  nav {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg2);
+    padding: 0 2rem;
+  }
+
+  .tab {
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    font-family: var(--font);
+    font-size: 12px;
+    color: var(--text-dim);
+    border: none;
+    background: none;
+    border-bottom: 2px solid transparent;
+    letter-spacing: 0.08em;
+    transition: color 0.15s, border-color 0.15s;
+    text-transform: uppercase;
+  }
+
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--cyan); border-bottom-color: var(--cyan); }
+
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem;
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Section label */
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-label::before { content: '// '; color: var(--blue-dim); }
+
+  /* Terminal box */
+  .term-box {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .term-box:hover { border-color: var(--border-bright); }
+
+  /* Form grid */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  input, textarea, select {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 13px;
+    padding: 0.5rem 0.75rem;
+    outline: none;
+    transition: border-color 0.15s;
+    width: 100%;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--blue);
+  }
+
+  select option { background: var(--bg3); }
+
+  textarea { resize: vertical; min-height: 60px; }
+
+  .btn {
+    background: none;
+    border: 1px solid var(--blue);
+    color: var(--blue);
+    font-family: var(--font);
+    font-size: 12px;
+    padding: 0.5rem 1.25rem;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .btn:hover { background: var(--blue); color: var(--bg); }
+
+  .btn-danger {
+    border-color: var(--red);
+    color: var(--red);
+  }
+  .btn-danger:hover { background: var(--red); color: var(--bg); }
+
+  .btn-green {
+    border-color: var(--green);
+    color: var(--green);
+  }
+  .btn-green:hover { background: var(--green); color: var(--bg); }
+
+  .btn-sm {
+    padding: 0.2rem 0.6rem;
+    font-size: 11px;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  /* Status flash */
+  #status-msg {
+    font-size: 12px;
+    color: var(--green);
+    min-height: 1.2em;
+    letter-spacing: 0.05em;
+  }
+
+  /* Cat list */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .cat-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    position: relative;
+  }
+
+  .cat-card:hover { border-color: var(--blue-dim); background: var(--bg3); }
+  .cat-card.selected { border-color: var(--cyan); background: var(--bg3); }
+  .cat-card.in-jail { border-color: var(--red); }
+
+  .cat-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--blue-bright);
+    letter-spacing: 0.05em;
+  }
+
+  .cat-stats {
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-top: 0.3rem;
+    letter-spacing: 0.05em;
+  }
+
+  .cat-badge {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    padding: 1px 5px;
+    border: 1px solid;
+    text-transform: uppercase;
+  }
+
+  .badge-jail { color: var(--red); border-color: var(--red); }
+  .badge-free { color: var(--green); border-color: var(--green); }
+  .badge-new { color: var(--amber); border-color: var(--amber); }
+
+  /* Log table */
+  .log-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .log-table th {
+    text-align: left;
+    padding: 0.4rem 0.75rem;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--border-bright);
+  }
+
+  .log-table td {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--text);
+  }
+
+  .log-table tr:hover td { background: var(--bg3); }
+
+  .log-table .cat-col { color: var(--blue-bright); font-weight: 700; }
+  .log-table .reason-col { color: var(--text); max-width: 220px; }
+  .log-table .time-col { color: var(--amber); white-space: nowrap; }
+  .log-table .dur-col { color: var(--cyan); white-space: nowrap; }
+  .log-table .record-row td { color: var(--amber); }
+  .log-table .record-row .cat-col { color: var(--amber); }
+
+  /* Leaderboard */
+  .lb-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.1s;
+  }
+
+  .lb-row:hover { background: var(--bg3); }
+
+  .lb-rank {
+    font-size: 11px;
+    color: var(--text-muted);
+    min-width: 24px;
+    text-align: right;
+  }
+
+  .lb-rank.gold { color: var(--amber); font-weight: 700; font-size: 14px; }
+  .lb-rank.silver { color: #aab8cc; font-weight: 700; }
+  .lb-rank.bronze { color: #8a6a40; font-weight: 700; }
+
+  .lb-name {
+    flex: 1;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--blue-bright);
+    letter-spacing: 0.04em;
+  }
+
+  .lb-bar-wrap {
+    flex: 2;
+    height: 6px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lb-bar {
+    height: 100%;
+    background: var(--blue-dim);
+    transition: width 0.4s;
+  }
+
+  .lb-row:nth-child(1) .lb-bar { background: var(--amber); }
+  .lb-row:nth-child(2) .lb-bar { background: #6a8aaa; }
+  .lb-row:nth-child(3) .lb-bar { background: #6a5030; }
+
+  .lb-stat {
+    text-align: right;
+    font-size: 11px;
+    min-width: 80px;
+    color: var(--text-dim);
+  }
+
+  .lb-stat strong { display: block; font-size: 13px; color: var(--text); }
+
+  /* Inline stat pills */
+  .pill {
+    display: inline-block;
+    padding: 0 6px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    border: 1px solid;
+    margin-left: 0.4rem;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+
+  .pill-red { color: var(--red); border-color: var(--red); }
+  .pill-cyan { color: var(--cyan); border-color: var(--cyan); }
+
+  /* Empty state */
+  .empty {
+    color: var(--text-muted);
+    font-size: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    letter-spacing: 0.05em;
+    border: 1px dashed var(--border);
+  }
+
+  /* Current inmates */
+  .inmate-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .inmate-name {
+    font-weight: 700;
+    color: var(--red);
+    min-width: 120px;
+    letter-spacing: 0.05em;
+  }
+
+  .inmate-since {
+    font-size: 11px;
+    color: var(--text-dim);
+    flex: 1;
+  }
+
+  .inmate-elapsed {
+    font-size: 11px;
+    color: var(--amber);
+    min-width: 80px;
+    text-align: right;
+    font-weight: 700;
+  }
+
+  .record-crown::before { content: '★ '; color: var(--amber); }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    main { padding: 1rem; }
+    header { padding: 1rem; }
+    nav { padding: 0 1rem; overflow-x: auto; }
+    .form-grid { grid-template-columns: 1fr; }
+    .tab { padding: 0.6rem 0.75rem; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <div class="logo">FELINE JUSTICE DEPARTMENT &mdash; TERMINAL v1.0</div>
+      <h1>CAT <span>JAIL</span> SYSTEM</h1>
+      <div class="subtitle">INCARCERATION &amp; BEHAVIORAL TRACKING</div>
+    </div>
+    <div class="clock">
+      <span id="live-time">--:--:--</span>
+      <span id="live-date">----/--/--</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <button class="tab active" onclick="switchTab('book')">BOOK CAT</button>
+  <button class="tab" onclick="switchTab('inmates')">CURRENT INMATES</button>
+  <button class="tab" onclick="switchTab('logs')">JAIL LOG</button>
+  <button class="tab" onclick="switchTab('shame')">WALL OF SHAME</button>
+  <button class="tab" onclick="switchTab('cats')">MANAGE CATS</button>
+</nav>
+
+<main>
+
+  <!-- BOOK CAT -->
+  <div id="panel-book" class="panel active">
+    <div class="section-label">New Arrest</div>
+    <div class="term-box">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Select Cat</label>
+          <select id="book-cat"></select>
+        </div>
+        <div class="form-group">
+          <label>Date &amp; Time of Arrest</label>
+          <input type="datetime-local" id="book-start">
+        </div>
+        <div class="form-group full">
+          <label>Crime / Reason</label>
+          <textarea id="book-reason" placeholder="e.g. Knocked over the water glass for the 4th time today"></textarea>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" onclick="bookCat()">ARREST CAT</button>
+        <span id="status-msg"></span>
+      </div>
+    </div>
+
+    <div class="section-label">Current Inmates</div>
+    <div id="quick-inmates"></div>
+  </div>
+
+  <!-- CURRENT INMATES -->
+  <div id="panel-inmates" class="panel">
+    <div class="section-label">Cats Currently In Jail</div>
+    <div class="term-box" style="padding: 0;">
+      <div id="inmates-list"></div>
+    </div>
+  </div>
+
+  <!-- JAIL LOG -->
+  <div id="panel-logs" class="panel">
+    <div class="section-label">Full Incarceration Log</div>
+    <div class="term-box" style="padding: 0.75rem;">
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+        <select id="filter-cat" onchange="renderLogs()" style="max-width:200px;">
+          <option value="">ALL CATS</option>
+        </select>
+        <button class="btn btn-sm" onclick="exportCSV()">EXPORT CSV</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Cat</th>
+              <th>Crime</th>
+              <th>Arrested</th>
+              <th>Released</th>
+              <th>Duration</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="log-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- WALL OF SHAME -->
+  <div id="panel-shame" class="panel">
+    <div class="section-label">Wall of Shame &mdash; Leaderboard</div>
+    <div class="term-box" style="padding: 0;">
+      <div id="shame-board"></div>
+    </div>
+    <div class="section-label" style="margin-top:1.25rem;">Record &mdash; Longest Single Sentence</div>
+    <div class="term-box">
+      <div id="shame-record"></div>
+    </div>
+  </div>
+
+  <!-- MANAGE CATS -->
+  <div id="panel-cats" class="panel">
+    <div class="section-label">Add New Cat</div>
+    <div class="term-box">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Cat Name</label>
+          <input type="text" id="new-cat-name" placeholder="e.g. Chairman Meow">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" onclick="addCat()">ADD CAT</button>
+        <span id="cat-status"></span>
+      </div>
+    </div>
+    <div class="section-label">Registered Cats</div>
+    <div class="term-box" style="padding: 0.5rem;">
+      <div class="cat-grid" id="cat-grid"></div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+const CATS_KEY = 'catjail_cats';
+const LOGS_KEY = 'catjail_logs';
+
+function load(key, def) {
+  try { return JSON.parse(localStorage.getItem(key)) || def; } catch { return def; }
+}
+function save(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+
+function getCats() { return load(CATS_KEY, []); }
+function getLogs() { return load(LOGS_KEY, []); }
+function saveCats(c) { save(CATS_KEY, c); }
+function saveLogs(l) { save(LOGS_KEY, l); }
+
+function fmtDuration(ms) {
+  if (!ms || ms < 0) return '--';
+  const s = Math.floor(ms / 1000);
+  const m = Math.floor(s / 60);
+  const h = Math.floor(m / 60);
+  const d = Math.floor(h / 24);
+  if (d > 0) return d + 'd ' + (h % 24) + 'h ' + (m % 60) + 'm';
+  if (h > 0) return h + 'h ' + (m % 60) + 'm';
+  if (m > 0) return m + 'm ' + (s % 60) + 's';
+  return s + 's';
+}
+
+function fmtDateTime(iso) {
+  if (!iso) return '--';
+  const d = new Date(iso);
+  return d.getFullYear() + '/' +
+    String(d.getMonth()+1).padStart(2,'0') + '/' +
+    String(d.getDate()).padStart(2,'0') + ' ' +
+    String(d.getHours()).padStart(2,'0') + ':' +
+    String(d.getMinutes()).padStart(2,'0');
+}
+
+function nowISO() { return new Date().toISOString(); }
+
+function nowLocalInput() {
+  const d = new Date();
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  return d.toISOString().slice(0,16);
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  const tabs = ['book','inmates','logs','shame','cats'];
+  document.querySelectorAll('.tab')[tabs.indexOf(name)].classList.add('active');
+  if (name === 'logs') renderLogs();
+  if (name === 'shame') renderShame();
+  if (name === 'inmates') renderInmates();
+  if (name === 'cats') renderCatGrid();
+  if (name === 'book') renderQuickInmates();
+}
+
+// Clock
+function updateClock() {
+  const n = new Date();
+  document.getElementById('live-time').textContent =
+    String(n.getHours()).padStart(2,'0') + ':' +
+    String(n.getMinutes()).padStart(2,'0') + ':' +
+    String(n.getSeconds()).padStart(2,'0');
+  document.getElementById('live-date').textContent =
+    n.getFullYear() + '/' +
+    String(n.getMonth()+1).padStart(2,'0') + '/' +
+    String(n.getDate()).padStart(2,'0');
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// Cat selector
+function populateCatSelect(sel, extra) {
+  const cats = getCats();
+  sel.innerHTML = extra || '';
+  cats.forEach(c => {
+    const o = document.createElement('option');
+    o.value = c.id; o.textContent = c.name;
+    sel.appendChild(o);
+  });
+}
+
+function refreshSelects() {
+  const bc = document.getElementById('book-cat');
+  const fc = document.getElementById('filter-cat');
+  if (bc) populateCatSelect(bc, '<option value="">-- SELECT CAT --</option>');
+  if (fc) populateCatSelect(fc, '<option value="">ALL CATS</option>');
+}
+
+// Add cat
+function addCat() {
+  const inp = document.getElementById('new-cat-name');
+  const name = inp.value.trim();
+  if (!name) return;
+  const cats = getCats();
+  if (cats.find(c => c.name.toLowerCase() === name.toLowerCase())) {
+    document.getElementById('cat-status').textContent = '> CAT ALREADY EXISTS';
+    document.getElementById('cat-status').style.color = 'var(--red)';
+    return;
+  }
+  cats.push({ id: Date.now().toString(), name });
+  saveCats(cats);
+  inp.value = '';
+  document.getElementById('cat-status').style.color = 'var(--green)';
+  document.getElementById('cat-status').textContent = '> ' + name.toUpperCase() + ' ADDED TO DATABASE';
+  renderCatGrid();
+  refreshSelects();
+  setTimeout(() => { document.getElementById('cat-status').textContent = ''; }, 3000);
+}
+
+// Remove cat
+function removeCat(id) {
+  if (!confirm('Remove this cat? Logs will be kept.')) return;
+  saveCats(getCats().filter(c => c.id !== id));
+  renderCatGrid();
+  refreshSelects();
+}
+
+// Render cat grid
+function renderCatGrid() {
+  const cats = getCats();
+  const logs = getLogs();
+  const grid = document.getElementById('cat-grid');
+  if (!cats.length) { grid.innerHTML = '<div class="empty">NO CATS REGISTERED. ADD SOME ABOVE.</div>'; return; }
+  grid.innerHTML = cats.map(c => {
+    const catLogs = logs.filter(l => l.catId === c.id);
+    const inJail = catLogs.find(l => !l.end);
+    const total = catLogs.length;
+    return `<div class="cat-card${inJail ? ' in-jail' : ''}">
+      <span class="cat-badge ${inJail ? 'badge-jail' : 'badge-free'}">${inJail ? 'IN JAIL' : 'FREE'}</span>
+      <div class="cat-name">${c.name}</div>
+      <div class="cat-stats">${total} offense${total!==1?'s':''}</div>
+      <div style="margin-top:0.5rem;">
+        <button class="btn btn-sm btn-danger" onclick="removeCat('${c.id}')">REMOVE</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// Book a cat
+function bookCat() {
+  const catId = document.getElementById('book-cat').value;
+  const reason = document.getElementById('book-reason').value.trim();
+  const startVal = document.getElementById('book-start').value;
+  const msg = document.getElementById('status-msg');
+
+  if (!catId) { msg.style.color='var(--red)'; msg.textContent = '> SELECT A CAT'; return; }
+  if (!reason) { msg.style.color='var(--red)'; msg.textContent = '> ENTER A CRIME/REASON'; return; }
+
+  const cats = getCats();
+  const cat = cats.find(c => c.id === catId);
+  const logs = getLogs();
+  const alreadyIn = logs.find(l => l.catId === catId && !l.end);
+  if (alreadyIn) { msg.style.color='var(--red)'; msg.textContent = '> ' + cat.name.toUpperCase() + ' IS ALREADY IN JAIL'; return; }
+
+  const start = startVal ? new Date(startVal).toISOString() : nowISO();
+  logs.push({ id: Date.now().toString(), catId, catName: cat.name, reason, start, end: null });
+  saveLogs(logs);
+
+  msg.style.color = 'var(--green)';
+  msg.textContent = '> ' + cat.name.toUpperCase() + ' ARRESTED. JAILED.';
+  document.getElementById('book-reason').value = '';
+  document.getElementById('book-start').value = '';
+  renderQuickInmates();
+  setTimeout(() => { msg.textContent = ''; }, 4000);
+}
+
+// Release cat
+function releaseCat(logId) {
+  const logs = getLogs();
+  const log = logs.find(l => l.id === logId);
+  if (!log) return;
+  log.end = nowISO();
+  saveLogs(logs);
+  renderInmates();
+  renderQuickInmates();
+}
+
+// Quick inmates (on book page)
+function renderQuickInmates() {
+  const logs = getLogs();
+  const active = logs.filter(l => !l.end);
+  const el = document.getElementById('quick-inmates');
+  if (!active.length) { el.innerHTML = '<div class="empty">NO CATS CURRENTLY IN JAIL.</div>'; return; }
+  el.innerHTML = `<div class="term-box" style="padding:0;">` +
+    active.map(l => `<div class="inmate-row">
+      <div class="inmate-name">${l.catName}</div>
+      <div class="inmate-since">since ${fmtDateTime(l.start)}<br><span style="font-size:10px;color:var(--text-muted);">${l.reason}</span></div>
+      <div class="inmate-elapsed" id="elapsed-${l.id}">${fmtDuration(Date.now() - new Date(l.start).getTime())}</div>
+      <button class="btn btn-sm btn-green" onclick="releaseCat('${l.id}'); renderQuickInmates();">RELEASE</button>
+    </div>`).join('') + `</div>`;
+}
+
+// Full inmates panel
+function renderInmates() {
+  const logs = getLogs();
+  const active = logs.filter(l => !l.end);
+  const el = document.getElementById('inmates-list');
+  if (!active.length) { el.innerHTML = '<div class="empty" style="margin:1rem;">NO CATS CURRENTLY IN JAIL.</div>'; return; }
+  el.innerHTML = active.map(l => `<div class="inmate-row">
+    <div class="inmate-name">${l.catName}</div>
+    <div class="inmate-since">Arrested ${fmtDateTime(l.start)}<br><span style="font-size:10px;color:var(--text-muted);">${l.reason}</span></div>
+    <div class="inmate-elapsed" id="inf-elapsed-${l.id}">${fmtDuration(Date.now() - new Date(l.start).getTime())}</div>
+    <button class="btn btn-sm btn-green" onclick="releaseCat('${l.id}'); renderInmates();">RELEASE</button>
+  </div>`).join('');
+}
+
+// Live elapsed timers
+function tickElapsed() {
+  const logs = getLogs();
+  logs.filter(l => !l.end).forEach(l => {
+    const ms = Date.now() - new Date(l.start).getTime();
+    ['elapsed-','inf-elapsed-'].forEach(prefix => {
+      const el = document.getElementById(prefix + l.id);
+      if (el) el.textContent = fmtDuration(ms);
+    });
+  });
+}
+setInterval(tickElapsed, 1000);
+
+// Logs panel
+function renderLogs() {
+  const logs = getLogs().slice().reverse();
+  const filterCat = document.getElementById('filter-cat').value;
+  const filtered = filterCat ? logs.filter(l => l.catId === filterCat) : logs;
+  const tbody = document.getElementById('log-tbody');
+
+  // Find record duration
+  const completed = logs.filter(l => l.end);
+  let recordId = null;
+  if (completed.length) {
+    const rec = completed.reduce((a, b) =>
+      (new Date(b.end) - new Date(b.start)) > (new Date(a.end) - new Date(a.start)) ? b : a);
+    recordId = rec.id;
+  }
+
+  if (!filtered.length) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:1.5rem;">NO RECORDS FOUND</td></tr>'; return; }
+
+  tbody.innerHTML = filtered.map((l, i) => {
+    const dur = l.end ? fmtDuration(new Date(l.end) - new Date(l.start)) : '<span style="color:var(--red)">IN JAIL</span>';
+    const isRecord = l.id === recordId;
+    return `<tr class="${isRecord ? 'record-row' : ''}">
+      <td style="color:var(--text-muted)">${filtered.length - i}</td>
+      <td class="cat-col">${isRecord ? '★ ' : ''}${l.catName}</td>
+      <td class="reason-col">${l.reason}</td>
+      <td class="time-col">${fmtDateTime(l.start)}</td>
+      <td class="time-col">${l.end ? fmtDateTime(l.end) : '--'}</td>
+      <td class="dur-col">${dur}</td>
+      <td>${l.end ? '' : `<button class="btn btn-sm btn-green" onclick="releaseCat('${l.id}');renderLogs();">RELEASE</button>`}
+          <button class="btn btn-sm btn-danger" onclick="deleteLog('${l.id}')">DEL</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function deleteLog(id) {
+  if (!confirm('Delete this log entry?')) return;
+  saveLogs(getLogs().filter(l => l.id !== id));
+  renderLogs();
+  renderShame();
+}
+
+// Wall of Shame
+function renderShame() {
+  const logs = getLogs();
+  const cats = getCats();
+
+  // Aggregate stats per cat
+  const stats = {};
+  cats.forEach(c => { stats[c.id] = { name: c.name, count: 0, totalMs: 0, longestMs: 0, longestEntry: null }; });
+  // Also handle cats from logs that may have been removed
+  logs.forEach(l => {
+    if (!stats[l.catId]) stats[l.catId] = { name: l.catName, count: 0, totalMs: 0, longestMs: 0, longestEntry: null };
+    const s = stats[l.catId];
+    s.count++;
+    if (l.end) {
+      const ms = new Date(l.end) - new Date(l.start);
+      s.totalMs += ms;
+      if (ms > s.longestMs) { s.longestMs = ms; s.longestEntry = l; }
+    }
+  });
+
+  const sorted = Object.values(stats).filter(s => s.count > 0).sort((a, b) => b.count - a.count || b.totalMs - a.totalMs);
+  const maxCount = sorted.length ? sorted[0].count : 1;
+
+  const board = document.getElementById('shame-board');
+  if (!sorted.length) { board.innerHTML = '<div class="empty" style="margin:1rem;">NO ARRESTS RECORDED YET.</div>'; return; }
+
+  const ranks = ['gold','silver','bronze'];
+  const medals = ['#1','#2','#3'];
+
+  board.innerHTML = sorted.map((s, i) => {
+    const pct = Math.round((s.count / maxCount) * 100);
+    const rankClass = i < 3 ? ranks[i] : '';
+    const rankLabel = i < 3 ? medals[i] : (i+1);
+    return `<div class="lb-row">
+      <div class="lb-rank ${rankClass}">${rankLabel}</div>
+      <div class="lb-name">${s.name}</div>
+      <div class="lb-bar-wrap"><div class="lb-bar" style="width:${pct}%"></div></div>
+      <div class="lb-stat"><strong>${s.count}</strong>offenses</div>
+      <div class="lb-stat"><strong>${fmtDuration(s.totalMs)}</strong>total time</div>
+    </div>`;
+  }).join('');
+
+  // Record entry
+  const allCompleted = logs.filter(l => l.end);
+  const rec = document.getElementById('shame-record');
+  if (!allCompleted.length) { rec.innerHTML = '<span style="color:var(--text-muted)">NO COMPLETED SENTENCES ON RECORD.</span>'; return; }
+  const best = allCompleted.reduce((a, b) =>
+    (new Date(b.end) - new Date(b.start)) > (new Date(a.end) - new Date(a.start)) ? b : a);
+  const dur = fmtDuration(new Date(best.end) - new Date(best.start));
+  rec.innerHTML = `<div class="record-crown" style="font-size:14px;font-weight:700;color:var(--amber);">${best.catName}</div>
+    <div style="font-size:11px;color:var(--text-dim);margin:0.3rem 0;">${fmtDateTime(best.start)} &rarr; ${fmtDateTime(best.end)}</div>
+    <div style="font-size:13px;color:var(--cyan);">DURATION: <strong>${dur}</strong></div>
+    <div style="font-size:12px;color:var(--text-dim);margin-top:0.4rem;">CRIME: ${best.reason}</div>`;
+}
+
+// CSV export
+function exportCSV() {
+  const logs = getLogs();
+  const rows = [['#','Cat','Reason','Arrested','Released','Duration(ms)']];
+  logs.forEach((l, i) => {
+    const ms = l.end ? (new Date(l.end) - new Date(l.start)) : '';
+    rows.push([i+1, l.catName, '"' + l.reason.replace(/"/g,'""') + '"', l.start, l.end||'', ms]);
+  });
+  const csv = rows.map(r => r.join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+  a.download = 'catjail_log.csv';
+  a.click();
+}
+
+// Init
+function init() {
+  document.getElementById('book-start').value = nowLocalInput();
+  refreshSelects();
+  renderQuickInmates();
+  renderCatGrid();
+}
+
+init();
+</script>
+</body>
+</html>
