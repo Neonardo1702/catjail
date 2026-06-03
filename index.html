@@ -37,7 +37,6 @@
     line-height: 1.6;
   }
 
-  /* Scanlines overlay */
   body::before {
     content: '';
     position: fixed;
@@ -61,40 +60,28 @@
     gap: 0.5rem;
   }
 
-  .logo {
-    font-size: 11px;
-    color: var(--text-dim);
-    letter-spacing: 0.08em;
-  }
+  .logo { font-size: 11px; color: var(--text-dim); letter-spacing: 0.08em; }
 
-  h1 {
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--blue-bright);
-    letter-spacing: 0.05em;
-    margin: 0.25rem 0 0.1rem;
-  }
-
+  h1 { font-size: 22px; font-weight: 700; color: var(--blue-bright); letter-spacing: 0.05em; margin: 0.25rem 0 0.1rem; }
   h1 span { color: var(--cyan); }
 
-  .subtitle {
-    font-size: 11px;
-    color: var(--text-dim);
+  .subtitle { font-size: 11px; color: var(--text-dim); letter-spacing: 0.1em; }
+
+  .clock { text-align: right; font-size: 11px; color: var(--text-dim); }
+  .clock #live-time { display: block; font-size: 16px; color: var(--blue); font-weight: 700; }
+
+  /* Sync indicator */
+  #sync-status {
+    font-size: 10px;
     letter-spacing: 0.1em;
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    margin-top: 4px;
+    display: inline-block;
   }
-
-  .clock {
-    text-align: right;
-    font-size: 11px;
-    color: var(--text-dim);
-  }
-
-  .clock #live-time {
-    display: block;
-    font-size: 16px;
-    color: var(--blue);
-    font-weight: 700;
-  }
+  #sync-status.ok { color: var(--green); border-color: var(--green); }
+  #sync-status.err { color: var(--red); border-color: var(--red); }
+  #sync-status.loading { color: var(--amber); border-color: var(--amber); }
 
   nav {
     display: flex;
@@ -102,6 +89,7 @@
     border-bottom: 1px solid var(--border);
     background: var(--bg2);
     padding: 0 2rem;
+    overflow-x: auto;
   }
 
   .tab {
@@ -116,21 +104,16 @@
     letter-spacing: 0.08em;
     transition: color 0.15s, border-color 0.15s;
     text-transform: uppercase;
+    white-space: nowrap;
   }
-
   .tab:hover { color: var(--text); }
   .tab.active { color: var(--cyan); border-bottom-color: var(--cyan); }
 
-  main {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 1.5rem 2rem;
-  }
+  main { max-width: 900px; margin: 0 auto; padding: 1.5rem 2rem; }
 
   .panel { display: none; }
   .panel.active { display: block; }
 
-  /* Section label */
   .section-label {
     font-size: 10px;
     letter-spacing: 0.15em;
@@ -138,35 +121,21 @@
     text-transform: uppercase;
     margin-bottom: 0.75rem;
   }
-
   .section-label::before { content: '// '; color: var(--blue-dim); }
 
-  /* Terminal box */
   .term-box {
     background: var(--bg2);
     border: 1px solid var(--border);
     padding: 1.25rem;
     margin-bottom: 1.25rem;
   }
-
   .term-box:hover { border-color: var(--border-bright); }
 
-  /* Form grid */
-  .form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
-  }
-
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
   .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
   .form-group.full { grid-column: 1 / -1; }
 
-  label {
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-  }
+  label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); }
 
   input, textarea, select {
     background: var(--bg3);
@@ -179,13 +148,8 @@
     transition: border-color 0.15s;
     width: 100%;
   }
-
-  input:focus, textarea:focus, select:focus {
-    border-color: var(--blue);
-  }
-
+  input:focus, textarea:focus, select:focus { border-color: var(--blue); }
   select option { background: var(--bg3); }
-
   textarea { resize: vertical; min-height: 60px; }
 
   .btn {
@@ -200,43 +164,17 @@
     text-transform: uppercase;
     transition: background 0.15s, color 0.15s;
   }
-
   .btn:hover { background: var(--blue); color: var(--bg); }
-
-  .btn-danger {
-    border-color: var(--red);
-    color: var(--red);
-  }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-danger { border-color: var(--red); color: var(--red); }
   .btn-danger:hover { background: var(--red); color: var(--bg); }
-
-  .btn-green {
-    border-color: var(--green);
-    color: var(--green);
-  }
+  .btn-green { border-color: var(--green); color: var(--green); }
   .btn-green:hover { background: var(--green); color: var(--bg); }
+  .btn-sm { padding: 0.2rem 0.6rem; font-size: 11px; }
+  .btn-row { display: flex; gap: 0.75rem; margin-top: 0.75rem; flex-wrap: wrap; align-items: center; }
 
-  .btn-sm {
-    padding: 0.2rem 0.6rem;
-    font-size: 11px;
-  }
+  #status-msg { font-size: 12px; color: var(--green); min-height: 1.2em; letter-spacing: 0.05em; }
 
-  .btn-row {
-    display: flex;
-    gap: 0.75rem;
-    margin-top: 0.75rem;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-
-  /* Status flash */
-  #status-msg {
-    font-size: 12px;
-    color: var(--green);
-    min-height: 1.2em;
-    letter-spacing: 0.05em;
-  }
-
-  /* Cat list */
   .cat-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
@@ -248,198 +186,74 @@
     background: var(--bg2);
     border: 1px solid var(--border);
     padding: 0.75rem 1rem;
-    cursor: pointer;
     transition: border-color 0.15s, background 0.15s;
     position: relative;
   }
-
   .cat-card:hover { border-color: var(--blue-dim); background: var(--bg3); }
-  .cat-card.selected { border-color: var(--cyan); background: var(--bg3); }
   .cat-card.in-jail { border-color: var(--red); }
 
-  .cat-name {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--blue-bright);
-    letter-spacing: 0.05em;
-  }
-
-  .cat-stats {
-    font-size: 10px;
-    color: var(--text-dim);
-    margin-top: 0.3rem;
-    letter-spacing: 0.05em;
-  }
+  .cat-name { font-size: 14px; font-weight: 700; color: var(--blue-bright); letter-spacing: 0.05em; }
+  .cat-stats { font-size: 10px; color: var(--text-dim); margin-top: 0.3rem; letter-spacing: 0.05em; }
 
   .cat-badge {
-    position: absolute;
-    top: 0.5rem;
-    right: 0.5rem;
-    font-size: 9px;
-    letter-spacing: 0.08em;
-    padding: 1px 5px;
-    border: 1px solid;
-    text-transform: uppercase;
+    position: absolute; top: 0.5rem; right: 0.5rem;
+    font-size: 9px; letter-spacing: 0.08em; padding: 1px 5px;
+    border: 1px solid; text-transform: uppercase;
   }
-
   .badge-jail { color: var(--red); border-color: var(--red); }
   .badge-free { color: var(--green); border-color: var(--green); }
-  .badge-new { color: var(--amber); border-color: var(--amber); }
 
-  /* Log table */
-  .log-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 12px;
-  }
-
+  .log-table { width: 100%; border-collapse: collapse; font-size: 12px; }
   .log-table th {
-    text-align: left;
-    padding: 0.4rem 0.75rem;
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-    border-bottom: 1px solid var(--border-bright);
+    text-align: left; padding: 0.4rem 0.75rem;
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-dim); border-bottom: 1px solid var(--border-bright);
   }
-
-  .log-table td {
-    padding: 0.5rem 0.75rem;
-    border-bottom: 1px solid var(--border);
-    vertical-align: top;
-    color: var(--text);
-  }
-
+  .log-table td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text); }
   .log-table tr:hover td { background: var(--bg3); }
-
   .log-table .cat-col { color: var(--blue-bright); font-weight: 700; }
-  .log-table .reason-col { color: var(--text); max-width: 220px; }
   .log-table .time-col { color: var(--amber); white-space: nowrap; }
   .log-table .dur-col { color: var(--cyan); white-space: nowrap; }
-  .log-table .record-row td { color: var(--amber); }
   .log-table .record-row .cat-col { color: var(--amber); }
 
-  /* Leaderboard */
   .lb-row {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 0.6rem 1rem;
-    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 1rem;
+    padding: 0.6rem 1rem; border-bottom: 1px solid var(--border);
     transition: background 0.1s;
   }
-
   .lb-row:hover { background: var(--bg3); }
-
-  .lb-rank {
-    font-size: 11px;
-    color: var(--text-muted);
-    min-width: 24px;
-    text-align: right;
-  }
-
+  .lb-rank { font-size: 11px; color: var(--text-muted); min-width: 24px; text-align: right; }
   .lb-rank.gold { color: var(--amber); font-weight: 700; font-size: 14px; }
   .lb-rank.silver { color: #aab8cc; font-weight: 700; }
   .lb-rank.bronze { color: #8a6a40; font-weight: 700; }
-
-  .lb-name {
-    flex: 1;
-    font-weight: 700;
-    font-size: 14px;
-    color: var(--blue-bright);
-    letter-spacing: 0.04em;
-  }
-
-  .lb-bar-wrap {
-    flex: 2;
-    height: 6px;
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .lb-bar {
-    height: 100%;
-    background: var(--blue-dim);
-    transition: width 0.4s;
-  }
-
+  .lb-name { flex: 1; font-weight: 700; font-size: 14px; color: var(--blue-bright); letter-spacing: 0.04em; }
+  .lb-bar-wrap { flex: 2; height: 6px; background: var(--bg3); border: 1px solid var(--border); overflow: hidden; }
+  .lb-bar { height: 100%; background: var(--blue-dim); transition: width 0.4s; }
   .lb-row:nth-child(1) .lb-bar { background: var(--amber); }
   .lb-row:nth-child(2) .lb-bar { background: #6a8aaa; }
   .lb-row:nth-child(3) .lb-bar { background: #6a5030; }
-
-  .lb-stat {
-    text-align: right;
-    font-size: 11px;
-    min-width: 80px;
-    color: var(--text-dim);
-  }
-
+  .lb-stat { text-align: right; font-size: 11px; min-width: 80px; color: var(--text-dim); }
   .lb-stat strong { display: block; font-size: 13px; color: var(--text); }
 
-  /* Inline stat pills */
-  .pill {
-    display: inline-block;
-    padding: 0 6px;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    border: 1px solid;
-    margin-left: 0.4rem;
-    vertical-align: middle;
-    text-transform: uppercase;
-  }
-
-  .pill-red { color: var(--red); border-color: var(--red); }
-  .pill-cyan { color: var(--cyan); border-color: var(--cyan); }
-
-  /* Empty state */
-  .empty {
-    color: var(--text-muted);
-    font-size: 12px;
-    padding: 1.5rem;
-    text-align: center;
-    letter-spacing: 0.05em;
-    border: 1px dashed var(--border);
-  }
-
-  /* Current inmates */
   .inmate-row {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 0.6rem 1rem;
-    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 1rem;
+    padding: 0.6rem 1rem; border-bottom: 1px solid var(--border);
   }
+  .inmate-name { font-weight: 700; color: var(--red); min-width: 120px; letter-spacing: 0.05em; }
+  .inmate-since { font-size: 11px; color: var(--text-dim); flex: 1; }
+  .inmate-elapsed { font-size: 11px; color: var(--amber); min-width: 80px; text-align: right; font-weight: 700; }
 
-  .inmate-name {
-    font-weight: 700;
-    color: var(--red);
-    min-width: 120px;
-    letter-spacing: 0.05em;
-  }
-
-  .inmate-since {
-    font-size: 11px;
-    color: var(--text-dim);
-    flex: 1;
-  }
-
-  .inmate-elapsed {
-    font-size: 11px;
-    color: var(--amber);
-    min-width: 80px;
-    text-align: right;
-    font-weight: 700;
+  .empty {
+    color: var(--text-muted); font-size: 12px; padding: 1.5rem;
+    text-align: center; letter-spacing: 0.05em; border: 1px dashed var(--border);
   }
 
   .record-crown::before { content: '★ '; color: var(--amber); }
 
-  /* Responsive */
   @media (max-width: 600px) {
     main { padding: 1rem; }
     header { padding: 1rem; }
-    nav { padding: 0 1rem; overflow-x: auto; }
+    nav { padding: 0 0.5rem; }
     .form-grid { grid-template-columns: 1fr; }
     .tab { padding: 0.6rem 0.75rem; font-size: 11px; }
   }
@@ -450,9 +264,10 @@
 <header>
   <div class="header-top">
     <div>
-      <div class="logo">FELINE JUSTICE DEPARTMENT &mdash; TERMINAL v1.0</div>
+      <div class="logo">FELINE JUSTICE DEPARTMENT &mdash; TERMINAL v2.0</div>
       <h1>CAT <span>JAIL</span> SYSTEM</h1>
       <div class="subtitle">INCARCERATION &amp; BEHAVIORAL TRACKING</div>
+      <span id="sync-status" class="loading">⟳ CONNECTING...</span>
     </div>
     <div class="clock">
       <span id="live-time">--:--:--</span>
@@ -490,11 +305,10 @@
         </div>
       </div>
       <div class="btn-row">
-        <button class="btn" onclick="bookCat()">ARREST CAT</button>
+        <button class="btn" id="btn-arrest" onclick="bookCat()">ARREST CAT</button>
         <span id="status-msg"></span>
       </div>
     </div>
-
     <div class="section-label">Current Inmates</div>
     <div id="quick-inmates"></div>
   </div>
@@ -521,13 +335,7 @@
         <table class="log-table">
           <thead>
             <tr>
-              <th>#</th>
-              <th>Cat</th>
-              <th>Crime</th>
-              <th>Arrested</th>
-              <th>Released</th>
-              <th>Duration</th>
-              <th>Action</th>
+              <th>#</th><th>Cat</th><th>Crime</th><th>Arrested</th><th>Released</th><th>Duration</th><th>Action</th>
             </tr>
           </thead>
           <tbody id="log-tbody"></tbody>
@@ -539,13 +347,9 @@
   <!-- WALL OF SHAME -->
   <div id="panel-shame" class="panel">
     <div class="section-label">Wall of Shame &mdash; Leaderboard</div>
-    <div class="term-box" style="padding: 0;">
-      <div id="shame-board"></div>
-    </div>
+    <div class="term-box" style="padding: 0;"><div id="shame-board"></div></div>
     <div class="section-label" style="margin-top:1.25rem;">Record &mdash; Longest Single Sentence</div>
-    <div class="term-box">
-      <div id="shame-record"></div>
-    </div>
+    <div class="term-box"><div id="shame-record"></div></div>
   </div>
 
   <!-- MANAGE CATS -->
@@ -555,7 +359,7 @@
       <div class="form-grid">
         <div class="form-group">
           <label>Cat Name</label>
-          <input type="text" id="new-cat-name" placeholder="e.g. Chairman Meow">
+          <input type="text" id="new-cat-name" placeholder="e.g. Chairman Meow" onkeydown="if(event.key==='Enter')addCat()">
         </div>
       </div>
       <div class="btn-row">
@@ -571,26 +375,69 @@
 
 </main>
 
-<script>
-const CATS_KEY = 'catjail_cats';
-const LOGS_KEY = 'catjail_logs';
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+import {
+  getFirestore, collection, doc,
+  onSnapshot, addDoc, updateDoc, deleteDoc,
+  query, orderBy, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
 
-function load(key, def) {
-  try { return JSON.parse(localStorage.getItem(key)) || def; } catch { return def; }
-}
-function save(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+const firebaseConfig = {
+  apiKey: "AIzaSyCJl4AKFpRTzg7um6Fr2vxyHADMRdwJ9x0",
+  authDomain: "catjail.firebaseapp.com",
+  projectId: "catjail",
+  storageBucket: "catjail.firebasestorage.app",
+  messagingSenderId: "523287611273",
+  appId: "1:523287611273:web:4f53c6718ef0c50f964358",
+  measurementId: "G-Q083494C1F"
+};
 
-function getCats() { return load(CATS_KEY, []); }
-function getLogs() { return load(LOGS_KEY, []); }
-function saveCats(c) { save(CATS_KEY, c); }
-function saveLogs(l) { save(LOGS_KEY, l); }
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
+// Live state
+let cats = [];
+let logs = [];
+
+const syncEl = document.getElementById('sync-status');
+function setSynced() { syncEl.className = 'ok'; syncEl.textContent = '✓ SYNCED'; }
+function setSyncing() { syncEl.className = 'loading'; syncEl.textContent = '⟳ SYNCING...'; }
+function setSyncErr() { syncEl.className = 'err'; syncEl.textContent = '✗ OFFLINE'; }
+
+// ── Realtime listeners ──────────────────────────────────────────
+onSnapshot(
+  query(collection(db, 'cats'), orderBy('createdAt')),
+  snap => {
+    cats = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    setSynced();
+    refreshSelects();
+    renderCatGrid();
+    renderQuickInmates();
+    if (document.getElementById('panel-inmates').classList.contains('active')) renderInmates();
+    if (document.getElementById('panel-shame').classList.contains('active')) renderShame();
+  },
+  () => setSyncErr()
+);
+
+onSnapshot(
+  query(collection(db, 'logs'), orderBy('start', 'desc')),
+  snap => {
+    logs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    setSynced();
+    renderQuickInmates();
+    if (document.getElementById('panel-inmates').classList.contains('active')) renderInmates();
+    if (document.getElementById('panel-logs').classList.contains('active')) renderLogs();
+    if (document.getElementById('panel-shame').classList.contains('active')) renderShame();
+    if (document.getElementById('panel-cats').classList.contains('active')) renderCatGrid();
+  },
+  () => setSyncErr()
+);
+
+// ── Helpers ─────────────────────────────────────────────────────
 function fmtDuration(ms) {
   if (!ms || ms < 0) return '--';
-  const s = Math.floor(ms / 1000);
-  const m = Math.floor(s / 60);
-  const h = Math.floor(m / 60);
-  const d = Math.floor(h / 24);
+  const s = Math.floor(ms / 1000), m = Math.floor(s / 60), h = Math.floor(m / 60), d = Math.floor(h / 24);
   if (d > 0) return d + 'd ' + (h % 24) + 'h ' + (m % 60) + 'm';
   if (h > 0) return h + 'h ' + (m % 60) + 'm';
   if (m > 0) return m + 'm ' + (s % 60) + 's';
@@ -608,14 +455,36 @@ function fmtDateTime(iso) {
 }
 
 function nowISO() { return new Date().toISOString(); }
-
 function nowLocalInput() {
   const d = new Date();
   d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
   return d.toISOString().slice(0,16);
 }
 
-function switchTab(name) {
+// ── Clock ────────────────────────────────────────────────────────
+function updateClock() {
+  const n = new Date();
+  document.getElementById('live-time').textContent =
+    String(n.getHours()).padStart(2,'0') + ':' + String(n.getMinutes()).padStart(2,'0') + ':' + String(n.getSeconds()).padStart(2,'0');
+  document.getElementById('live-date').textContent =
+    n.getFullYear() + '/' + String(n.getMonth()+1).padStart(2,'0') + '/' + String(n.getDate()).padStart(2,'0');
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// ── Live elapsed ─────────────────────────────────────────────────
+setInterval(() => {
+  logs.filter(l => !l.end).forEach(l => {
+    const ms = Date.now() - new Date(l.start).getTime();
+    ['elapsed-','inf-elapsed-'].forEach(p => {
+      const el = document.getElementById(p + l.id);
+      if (el) el.textContent = fmtDuration(ms);
+    });
+  });
+}, 1000);
+
+// ── Tab switching ────────────────────────────────────────────────
+window.switchTab = function(name) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.getElementById('panel-' + name).classList.add('active');
@@ -626,75 +495,51 @@ function switchTab(name) {
   if (name === 'inmates') renderInmates();
   if (name === 'cats') renderCatGrid();
   if (name === 'book') renderQuickInmates();
-}
+};
 
-// Clock
-function updateClock() {
-  const n = new Date();
-  document.getElementById('live-time').textContent =
-    String(n.getHours()).padStart(2,'0') + ':' +
-    String(n.getMinutes()).padStart(2,'0') + ':' +
-    String(n.getSeconds()).padStart(2,'0');
-  document.getElementById('live-date').textContent =
-    n.getFullYear() + '/' +
-    String(n.getMonth()+1).padStart(2,'0') + '/' +
-    String(n.getDate()).padStart(2,'0');
-}
-setInterval(updateClock, 1000);
-updateClock();
-
-// Cat selector
-function populateCatSelect(sel, extra) {
-  const cats = getCats();
-  sel.innerHTML = extra || '';
-  cats.forEach(c => {
-    const o = document.createElement('option');
-    o.value = c.id; o.textContent = c.name;
-    sel.appendChild(o);
-  });
-}
-
+// ── Selects ───────────────────────────────────────────────────────
 function refreshSelects() {
   const bc = document.getElementById('book-cat');
   const fc = document.getElementById('filter-cat');
-  if (bc) populateCatSelect(bc, '<option value="">-- SELECT CAT --</option>');
-  if (fc) populateCatSelect(fc, '<option value="">ALL CATS</option>');
+  const prevBook = bc.value, prevFilter = fc.value;
+  bc.innerHTML = '<option value="">-- SELECT CAT --</option>';
+  fc.innerHTML = '<option value="">ALL CATS</option>';
+  cats.forEach(c => {
+    bc.innerHTML += `<option value="${c.id}">${c.name}</option>`;
+    fc.innerHTML += `<option value="${c.id}">${c.name}</option>`;
+  });
+  bc.value = prevBook;
+  fc.value = prevFilter;
 }
 
-// Add cat
-function addCat() {
+// ── Add cat ───────────────────────────────────────────────────────
+window.addCat = async function() {
   const inp = document.getElementById('new-cat-name');
   const name = inp.value.trim();
+  const statusEl = document.getElementById('cat-status');
   if (!name) return;
-  const cats = getCats();
   if (cats.find(c => c.name.toLowerCase() === name.toLowerCase())) {
-    document.getElementById('cat-status').textContent = '> CAT ALREADY EXISTS';
-    document.getElementById('cat-status').style.color = 'var(--red)';
-    return;
+    statusEl.style.color = 'var(--red)'; statusEl.textContent = '> CAT ALREADY EXISTS'; return;
   }
-  cats.push({ id: Date.now().toString(), name });
-  saveCats(cats);
+  setSyncing();
+  await addDoc(collection(db, 'cats'), { name, createdAt: serverTimestamp() });
   inp.value = '';
-  document.getElementById('cat-status').style.color = 'var(--green)';
-  document.getElementById('cat-status').textContent = '> ' + name.toUpperCase() + ' ADDED TO DATABASE';
-  renderCatGrid();
-  refreshSelects();
-  setTimeout(() => { document.getElementById('cat-status').textContent = ''; }, 3000);
-}
+  statusEl.style.color = 'var(--green)';
+  statusEl.textContent = '> ' + name.toUpperCase() + ' ADDED TO DATABASE';
+  setTimeout(() => { statusEl.textContent = ''; }, 3000);
+};
 
-// Remove cat
-function removeCat(id) {
+// ── Remove cat ────────────────────────────────────────────────────
+window.removeCat = async function(id) {
   if (!confirm('Remove this cat? Logs will be kept.')) return;
-  saveCats(getCats().filter(c => c.id !== id));
-  renderCatGrid();
-  refreshSelects();
-}
+  setSyncing();
+  await deleteDoc(doc(db, 'cats', id));
+};
 
-// Render cat grid
+// ── Render cat grid ───────────────────────────────────────────────
 function renderCatGrid() {
-  const cats = getCats();
-  const logs = getLogs();
   const grid = document.getElementById('cat-grid');
+  if (!grid) return;
   if (!cats.length) { grid.innerHTML = '<div class="empty">NO CATS REGISTERED. ADD SOME ABOVE.</div>'; return; }
   grid.innerHTML = cats.map(c => {
     const catLogs = logs.filter(l => l.catId === c.id);
@@ -711,8 +556,8 @@ function renderCatGrid() {
   }).join('');
 }
 
-// Book a cat
-function bookCat() {
+// ── Book a cat ────────────────────────────────────────────────────
+window.bookCat = async function() {
   const catId = document.getElementById('book-cat').value;
   const reason = document.getElementById('book-reason').value.trim();
   const startVal = document.getElementById('book-start').value;
@@ -721,85 +566,62 @@ function bookCat() {
   if (!catId) { msg.style.color='var(--red)'; msg.textContent = '> SELECT A CAT'; return; }
   if (!reason) { msg.style.color='var(--red)'; msg.textContent = '> ENTER A CRIME/REASON'; return; }
 
-  const cats = getCats();
   const cat = cats.find(c => c.id === catId);
-  const logs = getLogs();
   const alreadyIn = logs.find(l => l.catId === catId && !l.end);
   if (alreadyIn) { msg.style.color='var(--red)'; msg.textContent = '> ' + cat.name.toUpperCase() + ' IS ALREADY IN JAIL'; return; }
 
   const start = startVal ? new Date(startVal).toISOString() : nowISO();
-  logs.push({ id: Date.now().toString(), catId, catName: cat.name, reason, start, end: null });
-  saveLogs(logs);
+  setSyncing();
+  await addDoc(collection(db, 'logs'), { catId, catName: cat.name, reason, start, end: null });
 
   msg.style.color = 'var(--green)';
   msg.textContent = '> ' + cat.name.toUpperCase() + ' ARRESTED. JAILED.';
   document.getElementById('book-reason').value = '';
-  document.getElementById('book-start').value = '';
-  renderQuickInmates();
+  document.getElementById('book-start').value = nowLocalInput();
   setTimeout(() => { msg.textContent = ''; }, 4000);
-}
+};
 
-// Release cat
-function releaseCat(logId) {
-  const logs = getLogs();
-  const log = logs.find(l => l.id === logId);
-  if (!log) return;
-  log.end = nowISO();
-  saveLogs(logs);
-  renderInmates();
-  renderQuickInmates();
-}
+// ── Release cat ───────────────────────────────────────────────────
+window.releaseCat = async function(logId) {
+  setSyncing();
+  await updateDoc(doc(db, 'logs', logId), { end: nowISO() });
+};
 
-// Quick inmates (on book page)
+// ── Quick inmates (book tab) ───────────────────────────────────────
 function renderQuickInmates() {
-  const logs = getLogs();
   const active = logs.filter(l => !l.end);
   const el = document.getElementById('quick-inmates');
+  if (!el) return;
   if (!active.length) { el.innerHTML = '<div class="empty">NO CATS CURRENTLY IN JAIL.</div>'; return; }
   el.innerHTML = `<div class="term-box" style="padding:0;">` +
     active.map(l => `<div class="inmate-row">
       <div class="inmate-name">${l.catName}</div>
       <div class="inmate-since">since ${fmtDateTime(l.start)}<br><span style="font-size:10px;color:var(--text-muted);">${l.reason}</span></div>
       <div class="inmate-elapsed" id="elapsed-${l.id}">${fmtDuration(Date.now() - new Date(l.start).getTime())}</div>
-      <button class="btn btn-sm btn-green" onclick="releaseCat('${l.id}'); renderQuickInmates();">RELEASE</button>
+      <button class="btn btn-sm btn-green" onclick="releaseCat('${l.id}')">RELEASE</button>
     </div>`).join('') + `</div>`;
 }
 
-// Full inmates panel
+// ── Full inmates panel ────────────────────────────────────────────
 function renderInmates() {
-  const logs = getLogs();
   const active = logs.filter(l => !l.end);
   const el = document.getElementById('inmates-list');
+  if (!el) return;
   if (!active.length) { el.innerHTML = '<div class="empty" style="margin:1rem;">NO CATS CURRENTLY IN JAIL.</div>'; return; }
   el.innerHTML = active.map(l => `<div class="inmate-row">
     <div class="inmate-name">${l.catName}</div>
     <div class="inmate-since">Arrested ${fmtDateTime(l.start)}<br><span style="font-size:10px;color:var(--text-muted);">${l.reason}</span></div>
     <div class="inmate-elapsed" id="inf-elapsed-${l.id}">${fmtDuration(Date.now() - new Date(l.start).getTime())}</div>
-    <button class="btn btn-sm btn-green" onclick="releaseCat('${l.id}'); renderInmates();">RELEASE</button>
+    <button class="btn btn-sm btn-green" onclick="releaseCat('${l.id}')">RELEASE</button>
   </div>`).join('');
 }
 
-// Live elapsed timers
-function tickElapsed() {
-  const logs = getLogs();
-  logs.filter(l => !l.end).forEach(l => {
-    const ms = Date.now() - new Date(l.start).getTime();
-    ['elapsed-','inf-elapsed-'].forEach(prefix => {
-      const el = document.getElementById(prefix + l.id);
-      if (el) el.textContent = fmtDuration(ms);
-    });
-  });
-}
-setInterval(tickElapsed, 1000);
-
-// Logs panel
-function renderLogs() {
-  const logs = getLogs().slice().reverse();
+// ── Logs panel ────────────────────────────────────────────────────
+window.renderLogs = function() {
   const filterCat = document.getElementById('filter-cat').value;
   const filtered = filterCat ? logs.filter(l => l.catId === filterCat) : logs;
   const tbody = document.getElementById('log-tbody');
 
-  // Find record duration
   const completed = logs.filter(l => l.end);
   let recordId = null;
   if (completed.length) {
@@ -808,66 +630,60 @@ function renderLogs() {
     recordId = rec.id;
   }
 
-  if (!filtered.length) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:1.5rem;">NO RECORDS FOUND</td></tr>'; return; }
+  if (!filtered.length) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:1.5rem;">NO RECORDS FOUND</td></tr>';
+    return;
+  }
 
   tbody.innerHTML = filtered.map((l, i) => {
     const dur = l.end ? fmtDuration(new Date(l.end) - new Date(l.start)) : '<span style="color:var(--red)">IN JAIL</span>';
     const isRecord = l.id === recordId;
-    return `<tr class="${isRecord ? 'record-row' : ''}">
+    return `<tr${isRecord ? ' class="record-row"' : ''}>
       <td style="color:var(--text-muted)">${filtered.length - i}</td>
       <td class="cat-col">${isRecord ? '★ ' : ''}${l.catName}</td>
-      <td class="reason-col">${l.reason}</td>
+      <td style="max-width:220px">${l.reason}</td>
       <td class="time-col">${fmtDateTime(l.start)}</td>
       <td class="time-col">${l.end ? fmtDateTime(l.end) : '--'}</td>
       <td class="dur-col">${dur}</td>
-      <td>${l.end ? '' : `<button class="btn btn-sm btn-green" onclick="releaseCat('${l.id}');renderLogs();">RELEASE</button>`}
-          <button class="btn btn-sm btn-danger" onclick="deleteLog('${l.id}')">DEL</button></td>
+      <td style="white-space:nowrap">
+        ${!l.end ? `<button class="btn btn-sm btn-green" onclick="releaseCat('${l.id}')">RELEASE</button> ` : ''}
+        <button class="btn btn-sm btn-danger" onclick="deleteLog('${l.id}')">DEL</button>
+      </td>
     </tr>`;
   }).join('');
-}
+};
 
-function deleteLog(id) {
+window.deleteLog = async function(id) {
   if (!confirm('Delete this log entry?')) return;
-  saveLogs(getLogs().filter(l => l.id !== id));
-  renderLogs();
-  renderShame();
-}
+  setSyncing();
+  await deleteDoc(doc(db, 'logs', id));
+};
 
-// Wall of Shame
+// ── Wall of Shame ─────────────────────────────────────────────────
 function renderShame() {
-  const logs = getLogs();
-  const cats = getCats();
-
-  // Aggregate stats per cat
   const stats = {};
-  cats.forEach(c => { stats[c.id] = { name: c.name, count: 0, totalMs: 0, longestMs: 0, longestEntry: null }; });
-  // Also handle cats from logs that may have been removed
+  cats.forEach(c => { stats[c.id] = { name: c.name, count: 0, totalMs: 0, longestMs: 0 }; });
   logs.forEach(l => {
-    if (!stats[l.catId]) stats[l.catId] = { name: l.catName, count: 0, totalMs: 0, longestMs: 0, longestEntry: null };
+    if (!stats[l.catId]) stats[l.catId] = { name: l.catName, count: 0, totalMs: 0, longestMs: 0 };
     const s = stats[l.catId];
     s.count++;
     if (l.end) {
       const ms = new Date(l.end) - new Date(l.start);
       s.totalMs += ms;
-      if (ms > s.longestMs) { s.longestMs = ms; s.longestEntry = l; }
+      if (ms > s.longestMs) s.longestMs = ms;
     }
   });
 
   const sorted = Object.values(stats).filter(s => s.count > 0).sort((a, b) => b.count - a.count || b.totalMs - a.totalMs);
   const maxCount = sorted.length ? sorted[0].count : 1;
+  const ranks = ['gold','silver','bronze'];
 
   const board = document.getElementById('shame-board');
   if (!sorted.length) { board.innerHTML = '<div class="empty" style="margin:1rem;">NO ARRESTS RECORDED YET.</div>'; return; }
-
-  const ranks = ['gold','silver','bronze'];
-  const medals = ['#1','#2','#3'];
-
   board.innerHTML = sorted.map((s, i) => {
     const pct = Math.round((s.count / maxCount) * 100);
-    const rankClass = i < 3 ? ranks[i] : '';
-    const rankLabel = i < 3 ? medals[i] : (i+1);
     return `<div class="lb-row">
-      <div class="lb-rank ${rankClass}">${rankLabel}</div>
+      <div class="lb-rank ${i < 3 ? ranks[i] : ''}">${i < 3 ? ['#1','#2','#3'][i] : i+1}</div>
       <div class="lb-name">${s.name}</div>
       <div class="lb-bar-wrap"><div class="lb-bar" style="width:${pct}%"></div></div>
       <div class="lb-stat"><strong>${s.count}</strong>offenses</div>
@@ -875,24 +691,21 @@ function renderShame() {
     </div>`;
   }).join('');
 
-  // Record entry
-  const allCompleted = logs.filter(l => l.end);
+  const completed = logs.filter(l => l.end);
   const rec = document.getElementById('shame-record');
-  if (!allCompleted.length) { rec.innerHTML = '<span style="color:var(--text-muted)">NO COMPLETED SENTENCES ON RECORD.</span>'; return; }
-  const best = allCompleted.reduce((a, b) =>
+  if (!completed.length) { rec.innerHTML = '<span style="color:var(--text-muted)">NO COMPLETED SENTENCES ON RECORD.</span>'; return; }
+  const best = completed.reduce((a, b) =>
     (new Date(b.end) - new Date(b.start)) > (new Date(a.end) - new Date(a.start)) ? b : a);
-  const dur = fmtDuration(new Date(best.end) - new Date(best.start));
   rec.innerHTML = `<div class="record-crown" style="font-size:14px;font-weight:700;color:var(--amber);">${best.catName}</div>
     <div style="font-size:11px;color:var(--text-dim);margin:0.3rem 0;">${fmtDateTime(best.start)} &rarr; ${fmtDateTime(best.end)}</div>
-    <div style="font-size:13px;color:var(--cyan);">DURATION: <strong>${dur}</strong></div>
+    <div style="font-size:13px;color:var(--cyan);">DURATION: <strong>${fmtDuration(new Date(best.end) - new Date(best.start))}</strong></div>
     <div style="font-size:12px;color:var(--text-dim);margin-top:0.4rem;">CRIME: ${best.reason}</div>`;
 }
 
-// CSV export
-function exportCSV() {
-  const logs = getLogs();
+// ── CSV export ────────────────────────────────────────────────────
+window.exportCSV = function() {
   const rows = [['#','Cat','Reason','Arrested','Released','Duration(ms)']];
-  logs.forEach((l, i) => {
+  [...logs].reverse().forEach((l, i) => {
     const ms = l.end ? (new Date(l.end) - new Date(l.start)) : '';
     rows.push([i+1, l.catName, '"' + l.reason.replace(/"/g,'""') + '"', l.start, l.end||'', ms]);
   });
@@ -901,17 +714,11 @@ function exportCSV() {
   a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
   a.download = 'catjail_log.csv';
   a.click();
-}
+};
 
-// Init
-function init() {
-  document.getElementById('book-start').value = nowLocalInput();
-  refreshSelects();
-  renderQuickInmates();
-  renderCatGrid();
-}
+// Init datetime input
+document.getElementById('book-start').value = nowLocalInput();
 
-init();
 </script>
 </body>
 </html>
